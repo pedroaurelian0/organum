@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta · Fundação Digital do Ateliê · Mica Matos × Nexxo Digital + Organum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --t400:#f08a6c;--t500:#e07a5f;--t600:#c4603f;--s400:#4fd1c5;--s500:#2a9d8f;--s600:#1f7a70;
+  --sand:#f2cc8f;--lil:#b8a4f0;--r400:#f87171;--g400:#4caf64;
+  --n950:#0f0d0b;--n900:#171411;--n800:#221e1a;--n700:#322d27;--n600:#4a443d;--n500:#7a736a;
+  --n400:#9b948a;--n300:#bdb6ab;--n200:#dad4ca;--n100:#efeae2;--n50:#faf7f2;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--n950);color:var(--n100);font-size:16px;line-height:1.7;overflow-x:hidden}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:80px 0;position:relative}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sand)}
+.eyebrow.sea{color:var(--s400)}.eyebrow.ter{color:var(--t400)}
+em.t{font-style:italic;color:var(--t400)}em.s{font-style:italic;color:var(--s400)}em.d{font-style:italic;color:var(--sand)}
+strong{color:var(--n50);font-weight:600}
+.sh{margin-bottom:40px}.sh .eyebrow{margin-bottom:14px;display:block}
+.sh h2{font-family:var(--serif);font-size:clamp(28px,6vw,46px);font-weight:400;line-height:1.14;margin-bottom:16px}
+.sh p{font-size:15.5px;color:var(--n400);line-height:1.8}
+.note{font-size:12px;color:var(--n500);text-align:center;margin-top:14px}
+
+/* reveal robusto (visível por padrão) */
+.rev{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.rev.anim{opacity:0;transform:translateY(40px) scale(.98);filter:blur(8px)}
+.rev.anim.vis{opacity:1;transform:none;filter:none}
+.rev.d1{transition-delay:.1s}.rev.d2{transition-delay:.2s}.rev.d3{transition-delay:.3s}
+
+/* NAV + PROGRESS */
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--sand),var(--t500),var(--s400));width:0;z-index:300}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;transition:background .4s}
+nav.scrolled{background:rgba(15,13,11,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{font-family:var(--serif);font-size:15px}
+.nav-pill{font-size:12px;font-weight:700;color:var(--n950);background:var(--sand);padding:9px 16px;border-radius:100px;text-decoration:none}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 20px 90px;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+.orb1{width:420px;height:420px;background:rgba(224,122,95,.32);top:-140px;left:-120px}
+.orb2{width:380px;height:380px;background:rgba(42,157,143,.28);bottom:-120px;right:-140px}
+.orb3{width:220px;height:220px;background:rgba(242,204,143,.18);top:40%;left:55%}
+.thread{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.thread path{fill:none;stroke:url(#tg);stroke-width:1.5;stroke-dasharray:1400;stroke-dashoffset:1400;animation:drawT 4s ease forwards .6s}
+@keyframes drawT{to{stroke-dashoffset:0}}
+.hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto;width:100%}
+.chapter{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);padding:8px 14px;border:1px solid rgba(242,204,143,.3);border-radius:100px;background:rgba(242,204,143,.06);margin-bottom:26px;opacity:0;animation:fadeUp .8s ease forwards .1s}
+.chapter i{width:7px;height:7px;border-radius:50%;background:var(--sand);animation:pulse 1.6s infinite}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,10vw,84px);font-weight:400;line-height:1.02;margin-bottom:26px;letter-spacing:-.01em}
+.split .w{display:inline-block;white-space:pre}
+.js .split .w{opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(6px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+.hero-sub{font-size:17px;font-weight:300;color:var(--n300);max-width:560px;margin-bottom:34px;opacity:0;animation:fadeUp .9s ease forwards 1.1s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp .9s ease forwards 1.3s}
+.chip{font-size:12.5px;padding:9px 14px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:var(--n200)}
+.chip b{color:var(--sand)}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--n500);z-index:2}
+.mouse{width:22px;height:34px;border:2px solid var(--n600);border-radius:12px;position:relative}
+.mouse::after{content:'';position:absolute;top:6px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--sand);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+/* LETTER + CHAPTERS */
+.letter{font-size:16.5px;color:var(--n300);line-height:1.95}
+.letter p{margin-bottom:16px}
+.sig{font-family:var(--serif);font-style:italic;color:var(--n400)}
+.chaps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:30px}
+.chap{padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:var(--n900);position:relative;overflow:hidden}
+.chap.now{border-color:rgba(242,204,143,.45);background:linear-gradient(140deg,rgba(242,204,143,.1),rgba(23,20,17,1) 60%)}
+.chap.later{opacity:.75}
+.chap .badge{position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px}
+.chap.now .badge{background:var(--sand);color:var(--n950)}
+.chap.later .badge{background:rgba(79,209,197,.12);color:var(--s400)}
+.chap small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--n500)}
+.chap h3{font-family:var(--serif);font-size:24px;font-weight:400;margin:6px 0 6px}
+.chap p{font-size:14px;color:var(--n400)}
+
+/* CHAOS -> ORDER (scroll-linked) */
+.chaos{height:260vh;padding:0}
+.chaos-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:80px 20px 30px}
+.chaos-titles{position:relative;height:130px;max-width:760px;margin:0 auto 18px;width:100%}
+.ct{position:absolute;inset:0;transition:opacity .5s}
+.ct h2{font-family:var(--serif);font-size:clamp(26px,6vw,44px);font-weight:400;line-height:1.15}
+.ct p{font-size:14px;color:var(--n400);margin-top:8px}
+.ct2{opacity:0}
+.chaos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto;width:100%}
+.cc{padding:16px 14px;border-radius:14px;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.25);will-change:transform;transition:background .5s,border-color .5s;min-height:92px;position:relative}
+.cc .ico{font-size:20px;display:block;margin-bottom:6px}
+.cc .a,.cc .b{font-size:13px;line-height:1.45;transition:opacity .4s}
+.cc .a{color:var(--n200)}
+.cc .b{position:absolute;left:14px;right:14px;top:44px;opacity:0;color:var(--n50)}
+.cc.ok{background:rgba(42,157,143,.12);border-color:rgba(79,209,197,.4)}
+.cc.ok .a{opacity:0}.cc.ok .b{opacity:1}
+.chaos-bar{max-width:760px;margin:20px auto 0;width:100%;height:4px;background:var(--n800);border-radius:4px;overflow:hidden}
+.chaos-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r400),var(--sand),var(--s400))}
+
+/* GLOSSARY */
+.gl-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.gl{padding:22px;border-radius:18px;background:var(--n900);border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+.gl::after{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(242,204,143,.14),transparent 70%)}
+.gl .big{font-size:30px;margin-bottom:10px;display:block}
+.gl small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.gl h3{font-family:var(--serif);font-size:22px;font-weight:400;margin:4px 0 8px}
+.gl p{font-size:14px;color:var(--n400)}
+.gl .ex{margin-top:12px;font-size:13px;color:var(--n200);padding:11px 13px;background:rgba(255,255,255,.035);border-radius:10px;border-left:2px solid var(--sand)}
+
+/* HUB */
+.hub{background:radial-gradient(circle at 50% 50%,rgba(242,204,143,.08),var(--n900) 70%);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:16px 8px 6px}
+.hub svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.flow{stroke-dasharray:4 8;animation:dashMove 1.4s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-24}}
+.halo{animation:halo 2.4s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes halo{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.18);opacity:.9}}
+
+/* SIMULATOR */
+.sim{background:var(--n900);border:1px solid rgba(242,204,143,.25);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(242,204,143,.25)}
+.sim-h{padding:16px 18px;background:linear-gradient(90deg,rgba(242,204,143,.12),transparent);border-bottom:1px solid rgba(255,255,255,.06)}
+.sim-h b{display:block;color:var(--sand);font-size:14px}.sim-h span{font-size:12.5px;color:var(--n400)}
+.sim-p{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.05)}
+.thumb{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--sand),var(--t500));display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.sim-p b{display:block;font-size:14px}.sim-p span{font-size:12px;color:var(--n500)}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.05)}
+.ch{background:var(--n900);padding:14px 10px;text-align:center;transition:background .3s}
+.ch.flash{background:rgba(242,204,143,.16)}
+.ch-n{font-size:10.5px;color:var(--n500);text-transform:uppercase;letter-spacing:.06em}
+.ch-s{font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.1}
+.ch-s.zero{color:var(--r400)}
+.ch-st{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--s400)}.ch-st.off{color:var(--r400)}
+.sbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:14px}
+.sbtn{border:1px solid rgba(242,204,143,.35);background:rgba(242,204,143,.07);color:var(--sand);font-family:var(--sans);font-size:12px;font-weight:700;padding:12px 6px;border-radius:12px;cursor:pointer;line-height:1.3}
+.sbtn:active{transform:scale(.97)}.sbtn:disabled{opacity:.3}
+.slog{margin:0 14px 10px;padding:12px 14px;background:var(--n800);border-radius:12px;font-size:13px;color:var(--n300);min-height:50px}
+.sreset{display:block;margin:0 auto 14px;background:none;border:none;color:var(--n500);font-size:12px;text-decoration:underline;cursor:pointer;font-family:var(--sans)}
+
+/* STORY (PDV scrollytelling) */
+.story{display:grid;grid-template-columns:1fr;gap:0}
+.story-vis{position:sticky;top:62px;z-index:5;padding:10px 0 18px;background:linear-gradient(var(--n950) 85%,transparent)}
+.pdv{max-width:340px;margin:0 auto;background:#fbf8f3;color:#2a2622;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -25px rgba(242,204,143,.35),0 0 0 8px #221e1a,0 0 0 9px rgba(255,255,255,.08);font-size:13px;height:clamp(270px,36svh,400px);display:flex;flex-direction:column}
+.pdv-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#2a2622;color:#f2cc8f;font-size:11px;font-weight:700;letter-spacing:.06em}
+.pdv-top span:last-child{color:#bdb6ab;font-weight:500}
+.pdv-body{flex:1;padding:14px;position:relative;overflow:hidden}
+.pdv-step{position:absolute;inset:14px;display:flex;flex-direction:column;gap:10px;animation:pdvIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pdvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pd-big{font-family:var(--serif);font-size:30px;font-weight:600;color:#2a2622}
+.pd-muted{font-size:12px;color:#8a8279}
+.pd-btn{background:#e07a5f;color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px}
+.pd-btn.alt{background:#efe8de;color:#2a2622}
+.scan{height:80px;border-radius:12px;background:#efe8de;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.bars{display:flex;gap:2px;height:44px;align-items:stretch}
+.bars i{display:block;background:#2a2622}
+.beam{position:absolute;left:8%;right:8%;height:2px;background:#e03c2f;box-shadow:0 0 12px 3px rgba(224,60,47,.6);animation:beam 1.2s ease-in-out infinite alternate}
+@keyframes beam{from{top:12px}to{top:66px}}
+.cart-it{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #ece4d8;animation:slideIn .5s ease .5s both}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.pays{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.pay{padding:14px 4px;border-radius:12px;background:#efe8de;text-align:center;font-weight:700;font-size:12px}
+.pay span{display:block;font-size:20px;margin-bottom:2px}
+.pay.sel{background:#2a9d8f;color:#fff;animation:selPulse 1.4s infinite}
+@keyframes selPulse{0%,100%{box-shadow:0 0 0 0 rgba(42,157,143,.5)}50%{box-shadow:0 0 0 8px rgba(42,157,143,0)}}
+.field{padding:12px;border-radius:10px;background:#fff;border:2px solid #2a9d8f;font-size:15px;font-weight:600;min-height:46px}
+.typing::after{content:'|';color:#2a9d8f;animation:blink 1s steps(1) infinite}
+.coupon{display:inline-block;font-size:11px;font-weight:700;padding:5px 10px;border-radius:100px;background:rgba(224,122,95,.15);color:#c4603f}
+.done-ring{width:64px;height:64px;border-radius:50%;background:#2a9d8f;display:flex;align-items:center;justify-content:center;margin:4px auto 2px;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+.done-ring svg{width:30px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:drawc .5s ease forwards .3s}
+.sync{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sync div{font-size:11px;padding:7px;border-radius:8px;background:#efe8de;text-align:center;animation:syncF .8s ease both}
+.sync div b{display:block;font-size:15px;color:#2a9d8f}
+@keyframes syncF{0%{background:#f2cc8f}100%{background:#efe8de}}
+.pdv-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.pdv-dots i{width:22px;height:4px;border-radius:4px;background:var(--n700);transition:all .3s}
+.pdv-dots i.on{background:var(--sand);width:34px}
+.story-steps{position:relative}
+.st{min-height:85svh;display:flex;align-items:flex-start;padding-top:30svh}.st:first-child{padding-top:4svh}
+.st-card{padding:22px;border-radius:18px;background:var(--n900);border:1px solid rgba(255,255,255,.08);transition:opacity .4s,border-color .4s,transform .4s;width:100%}
+.js .st:not(.on) .st-card{opacity:.32;transform:scale(.97)}
+.st.on .st-card{border-color:rgba(242,204,143,.45)}
+.st-n{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+.st-card h3{font-family:var(--serif);font-size:23px;font-weight:400;line-height:1.25;margin-bottom:8px}
+.st-card p{font-size:14.5px;color:var(--n400)}
+.st-card .tip{margin-top:12px;font-size:13px;color:var(--n200);padding:10px 12px;border-radius:10px;background:rgba(242,204,143,.07)}
+
+/* SIMPLE CARDS */
+.simple{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{padding:18px 16px;border-radius:16px;background:var(--n900);border:1px solid rgba(255,255,255,.07)}
+.sp span{font-size:24px;display:block;margin-bottom:8px}
+.sp b{display:block;font-size:14px;margin-bottom:4px}
+.sp p{font-size:12.5px;color:var(--n400);line-height:1.55}
+
+/* HORIZONTAL DAY */
+.hz{height:420vh;padding:0}
+.hz-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz-head{max-width:760px;margin:0 auto;width:100%;padding:70px 20px 0}
+.hz-head h2{font-family:var(--serif);font-size:clamp(26px,6vw,42px);font-weight:400;line-height:1.15}
+.clock{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.clock-t{font-family:var(--serif);font-size:38px;font-weight:600;color:var(--sand);min-width:120px}
+.clock-bar{flex:1;height:4px;background:var(--n800);border-radius:4px;overflow:hidden}
+.clock-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--t500))}
+.hz-track{display:flex;gap:14px;padding:18px 20px 30px;will-change:transform}
+.hz-card{flex:0 0 min(78vw,340px);padding:24px 22px;border-radius:22px;background:var(--n900);border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.hz-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0,rgba(242,204,143,.12),transparent 55%)}
+.hz-card .hr{font-family:var(--serif);font-size:15px;color:var(--sand);font-weight:600}
+.hz-card .em{font-size:40px;margin:14px 0 10px;display:block}
+.hz-card h3{font-size:18px;font-weight:600;margin-bottom:8px;line-height:1.35}
+.hz-card p{font-size:14px;color:var(--n400)}
+.hz-card .res{margin-top:14px;font-size:12.5px;font-weight:600;color:var(--s400)}
+
+/* SEO TYPING + SEARCH */
+.seo-box{background:var(--n900);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px}
+.seo-lbl{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--n500);margin-bottom:8px}
+.seo-title{font-size:17px;font-weight:600;min-height:52px;line-height:1.45}
+.seo-title .typing::after{color:var(--sand)}
+.seo-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:28px}
+.seo-tags span{font-size:11px;padding:4px 10px;border-radius:100px;background:rgba(79,209,197,.1);color:var(--s400);animation:popIn .4s ease both}
+.search{margin-top:18px;background:#fff;color:#222;border-radius:16px;overflow:hidden}
+.search-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff6e6;font-size:13px;border-bottom:1px solid #eee}
+.results{position:relative;height:264px}
+.res-it{position:absolute;left:0;right:0;height:66px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #f0ebe3;transition:top 1.2s cubic-bezier(.6,0,.2,1),background .6s;background:#fff}
+.res-it .rt{width:42px;height:42px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:#f3eee6}
+.res-it b{display:block;font-size:12.5px;line-height:1.3;color:#222}
+.res-it span{font-size:11px;color:#888}
+.res-it.me{background:#fff3ec}
+.res-it.me b{color:#c4603f}
+.res-it .pos{margin-left:auto;font-size:11px;font-weight:700;color:#aaa}
+.res-it.me .pos{color:#2a9d8f}
+
+/* DASHBOARD */
+.dash{background:var(--n900);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;overflow:hidden}
+.dash-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:10px}
+.dash-top small{font-size:11px;color:var(--n500);letter-spacing:.08em;text-transform:uppercase}
+.dash-top .kv{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--sand);line-height:1}
+.dbar{margin-bottom:12px}
+.dbar-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--n300);margin-bottom:5px}
+.dbar-t{height:10px;background:var(--n800);border-radius:6px;overflow:hidden}
+.dbar-t i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.dash-alert{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(224,122,95,.1);border:1px solid rgba(224,122,95,.3);font-size:13px;color:var(--n200);animation:alertP 2s infinite}
+@keyframes alertP{0%,100%{border-color:rgba(224,122,95,.3)}50%{border-color:rgba(224,122,95,.8)}}
+.feat{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.ft{display:flex;gap:14px;padding:16px;border-radius:16px;background:var(--n900);border:1px solid rgba(255,255,255,.07)}
+.ft span{font-size:24px;flex-shrink:0}
+.ft b{display:block;font-size:14.5px;margin-bottom:3px}
+.ft p{font-size:13px;color:var(--n400)}
+
+/* TIMELINE 30 DIAS */
+.tl{position:relative;padding-left:34px}
+.tl-line{position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--n800);border-radius:2px;overflow:hidden}
+.tl-line i{display:block;width:100%;height:100%;background:linear-gradient(var(--sand),var(--t500));transform-origin:top;transform:scaleY(0)}
+.tl-i{position:relative;padding-bottom:28px}
+.tl-i::before{content:'';position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--n950);border:3px solid var(--sand)}
+.tl-i.pay::before{background:var(--t500);border-color:var(--t500)}
+.tl-w{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+.tl-i.pay .tl-w{color:var(--t400)}
+.tl-i b{display:block;font-size:16px;margin:2px 0 4px}
+.tl-i p{font-size:13.5px;color:var(--n400)}
+
+/* CHECKLIST */
+.ckbar{height:8px;background:var(--n800);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.ckbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--s400));transition:width .4s}
+.ckc{font-size:12px;color:var(--n500);margin-bottom:16px}
+.ck{display:flex;gap:12px;padding:14px;border-radius:12px;background:var(--n900);border:1px solid rgba(255,255,255,.06);margin-bottom:6px;cursor:pointer;transition:all .25s;-webkit-tap-highlight-color:transparent}
+.ck.done{border-color:rgba(79,209,197,.35);background:rgba(42,157,143,.07)}
+.ckb{width:22px;height:22px;border-radius:7px;border:2px solid var(--n600);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:transparent;font-size:12px;font-weight:700;transition:all .25s}
+.ck.done .ckb{background:var(--s500);border-color:var(--s500);color:#fff;transform:scale(1.08)}
+.ck b{display:block;font-size:14px;font-weight:500}
+.ck span{font-size:12.5px;color:var(--n500)}
+
+/* INVEST (glow) */
+.glow{position:relative;border-radius:24px;padding:2px;overflow:hidden}
+.glow::before{content:'';position:absolute;inset:-80%;background:conic-gradient(from 0deg,transparent 0 55%,var(--t500),var(--sand),var(--s400),transparent 95%);animation:spin 5s linear infinite}
+.glow-in{position:relative;background:var(--n900);border-radius:22px;padding:28px 22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inv-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.inv-h{font-family:var(--serif);font-size:24px;font-weight:400;margin:6px 0 18px}
+.start{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.start .lbl{font-size:13px;color:var(--n400);width:100%}
+.start .val{font-family:var(--serif);font-size:clamp(46px,12vw,64px);font-weight:600;line-height:1;background:linear-gradient(90deg,var(--sand),var(--t400));-webkit-background-clip:text;background-clip:text;color:transparent}
+.start .cond{font-size:13px;color:var(--n400)}
+.inv-total{font-size:13px;color:var(--n500);margin-top:8px}
+.ptabs{display:flex;gap:6px;margin:22px 0 14px;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{flex-shrink:0;border:1px solid rgba(255,255,255,.12);background:var(--n800);color:var(--n300);font-family:var(--sans);font-size:12.5px;font-weight:700;padding:10px 14px;border-radius:100px;cursor:pointer}
+.ptab.on{background:var(--sand);color:var(--n950);border-color:var(--sand)}
+.pplan{display:flex;flex-direction:column;gap:8px;min-height:120px}
+.pp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--n800);animation:pdvIn .5s ease both}
+.pp b{font-size:14px}.pp small{display:block;font-size:12px;color:var(--n500)}
+.pp .v{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--sand);white-space:nowrap}
+.daily{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(79,209,197,.07);border:1px solid rgba(79,209,197,.2);font-size:13.5px;color:var(--n200)}
+.daily b{color:var(--s400)}
+.gets{list-style:none;margin-top:18px}
+.gets li{font-size:13.5px;color:var(--n300);padding:6px 0 6px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.04)}
+.gets li::before{content:'✓';position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:rgba(242,204,143,.14);color:var(--sand);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.optc{margin-top:14px;padding:18px;border-radius:18px;background:var(--n900);border:1px dashed rgba(255,255,255,.14)}
+.optc b{font-size:14.5px}.optc .pr{float:right;font-family:var(--serif);color:var(--sand);font-size:18px}
+.optc p{font-size:13px;color:var(--n400);margin-top:6px;clear:both}
+.outside{margin-top:12px;font-size:12.5px;color:var(--n500);line-height:1.7}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(90deg,var(--t500),var(--t600));color:#fff;font-family:var(--sans);font-size:16px;font-weight:700;padding:19px 30px;border-radius:100px;border:none;cursor:pointer;margin-top:22px;box-shadow:0 16px 40px -10px rgba(224,122,95,.55);position:relative;overflow:hidden}
+.cta-btn::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.cta-btn:active{transform:scale(.98)}
+
+/* CHAPTER 2 BANNER */
+.ch2{padding:110px 20px 70px;text-align:center;overflow:hidden;background:radial-gradient(ellipse 100% 70% at 50% 40%,rgba(42,157,143,.16),transparent 70%)}
+.ch2 .chapter{color:var(--s400);border-color:rgba(79,209,197,.35);background:rgba(79,209,197,.06);opacity:1;animation:none}
+.ch2 .chapter i{background:var(--s400)}
+.ch2 h2{font-family:var(--serif);font-size:clamp(34px,8vw,64px);font-weight:400;line-height:1.06;margin-bottom:18px}
+.ch2 p{font-size:15.5px;color:var(--n400);max-width:560px;margin:0 auto}
+
+/* PILLAR BLOCK */
+.pil{margin-bottom:70px}
+.pil-n{font-family:var(--serif);font-size:64px;font-weight:600;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(79,209,197,.5);margin-bottom:-10px}
+.pil h3{font-family:var(--serif);font-size:clamp(24px,5.5vw,36px);font-weight:400;line-height:1.18;margin-bottom:12px}
+.pil>p{font-size:15px;color:var(--n400);margin-bottom:20px}
+.gain{display:grid;grid-template-columns:1fr;gap:8px;margin-top:16px}
+.gain div{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--n200);padding:12px 14px;border-radius:12px;background:rgba(79,209,197,.05);border:1px solid rgba(79,209,197,.14)}
+.gain div i{font-style:normal;color:var(--s400);font-weight:700}
+.stage{background:var(--n900);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;overflow:hidden;position:relative}
+
+/* browser mock */
+.br{border-radius:14px;overflow:hidden;background:#fbf8f3}
+.br-top{display:flex;gap:5px;align-items:center;padding:9px 12px;background:#e9e2d7}
+.br-top i{width:8px;height:8px;border-radius:50%;background:#cfc6b8}
+.br-top span{margin-left:8px;font-size:10.5px;color:#7a7268;background:#fff;padding:3px 10px;border-radius:6px;flex:1}
+.br-body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.bk{border-radius:8px;opacity:0;transform:translateY(14px);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.stage.on .bk{opacity:1;transform:none}
+.bk1{height:16px;background:#2a2622;width:100%}
+.bk2{height:90px;background:linear-gradient(120deg,#e07a5f,#f2cc8f);display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:Georgia,serif;font-size:15px}
+.bk3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:none}
+.bk3 div{height:58px;border-radius:8px;background:#efe8de;display:flex;align-items:center;justify-content:center;font-size:20px}
+.bk4{height:30px;background:#2a9d8f;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gauge{display:flex;align-items:center;gap:14px;margin-top:14px}
+.gauge svg{width:74px;height:74px}
+.gauge-c{stroke-dasharray:201;stroke-dashoffset:201;transition:stroke-dashoffset 1.8s ease .4s}
+.stage.on .gauge-c{stroke-dashoffset:14}
+.gauge p{font-size:13px;color:var(--n300)}
+
+/* knowledge graph */
+.kg svg{width:100%;max-width:440px;display:block;margin:0 auto}
+.kg-l{stroke-dasharray:1;stroke-dashoffset:1}
+.kg-n{transition:opacity .5s,transform .5s;transform-box:fill-box;transform-origin:center}
+
+/* IA typing */
+.ia{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);margin-top:16px}
+.ia-top{display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--n800);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--n400)}
+.ia-top i{width:8px;height:8px;border-radius:50%;background:var(--s500)}
+.ia-q{padding:14px 16px;font-size:14px;font-style:italic;color:var(--n300);border-bottom:1px solid rgba(255,255,255,.05)}
+.ia-a{padding:16px;font-size:14px;color:var(--n300);min-height:120px;background:var(--n900)}
+.ia-a .hl{color:var(--s400);font-weight:700}
+.caret{display:inline-block;width:7px;height:15px;background:var(--s400);vertical-align:middle;animation:blink 1s steps(1) infinite;margin-left:2px}
+
+/* maps */
+.map{height:170px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1f3b3a,#2a2622);}
+.map::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.map .sea{position:absolute;right:-20px;top:0;bottom:0;width:38%;background:linear-gradient(90deg,rgba(79,209,197,.15),rgba(79,209,197,.35))}
+.pin{position:absolute;left:46%;top:-60px;font-size:36px;transition:top .8s cubic-bezier(.34,1.56,.64,1)}
+.stage.on .pin{top:52px}
+.pin-ring{position:absolute;left:calc(46% + 8px);top:96px;width:22px;height:8px;border-radius:50%;background:rgba(224,122,95,.5);animation:ripple 1.8s infinite;opacity:0}
+.stage.on .pin-ring{opacity:1}
+@keyframes ripple{0%{transform:scale(.5);opacity:.9}100%{transform:scale(3);opacity:0}}
+.gmb{margin-top:12px;padding:14px;border-radius:14px;background:#fff;color:#222}
+.gmb b{font-size:15px}
+.stars{display:flex;align-items:center;gap:8px;margin:4px 0}
+.st-wrap{position:relative;font-size:16px;letter-spacing:2px;color:#ddd}
+.st-fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#f5a623;width:0;transition:width 1.6s ease .6s}
+.stage.on .st-fill{width:98%}
+.gmb small{font-size:12px;color:#777}
+
+/* pinterest */
+.pins{columns:3;column-gap:8px}
+.pn{break-inside:avoid;margin-bottom:8px;border-radius:12px;position:relative;opacity:0;transform:translateY(-30px) rotate(-3deg);transition:all .7s cubic-bezier(.34,1.56,.64,1)}
+.stage.on .pn{opacity:1;transform:none}
+.pn div{border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.pn em{position:absolute;top:6px;right:6px;font-style:normal;font-size:9px;font-weight:700;background:#e60023;color:#fff;padding:3px 7px;border-radius:100px;opacity:0;transition:opacity .4s}
+.stage.on .pn em{opacity:1;transition-delay:1.2s}
+
+/* funnel */
+.fun{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.fl{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:13px;font-weight:600;color:var(--n950);position:relative;overflow:hidden}
+.fl span:last-child{font-size:11px;font-weight:700;opacity:.75}
+.fl:nth-child(1){width:100%;background:var(--sand)}
+.fl:nth-child(2){width:84%;background:#efb98a}
+.fl:nth-child(3){width:68%;background:var(--t400)}
+.fl:nth-child(4){width:52%;background:var(--s400)}
+.fl::after{content:'';position:absolute;top:50%;left:-10px;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:rgba(15,13,11,.5);animation:part 2.2s linear infinite}
+.fl:nth-child(2)::after{animation-delay:.4s}.fl:nth-child(3)::after{animation-delay:.8s}.fl:nth-child(4)::after{animation-delay:1.2s}
+@keyframes part{to{left:110%}}
+.loop{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--n300);padding:12px 14px;border-radius:12px;border:1px dashed rgba(79,209,197,.35)}
+.loop span{font-size:20px;animation:spin 3s linear infinite;display:inline-block}
+.moments{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.mo{padding:14px 16px;border-radius:14px;background:var(--n800)}
+.mo b{display:block;font-size:13.5px;color:var(--sand)}
+.mo p{font-size:13px;color:var(--n400)}
+
+/* AUTOMATION LAB */
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.lg{padding:12px;border-radius:12px;background:var(--n900);border:1px solid rgba(255,255,255,.07);font-size:12.5px;color:var(--n400);line-height:1.5}
+.lg b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:3px}
+.k-g{color:var(--t400)}.k-e{color:var(--sand)}.k-m{color:var(--s400)}.k-c{color:var(--lil)}.k-r{color:var(--g400)}
+.atabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:4px}
+.atabs::-webkit-scrollbar{display:none}
+.atab{flex-shrink:0;border:1px solid rgba(255,255,255,.12);background:var(--n900);color:var(--n300);font-family:var(--sans);font-size:13px;font-weight:600;padding:10px 14px;border-radius:100px;cursor:pointer;white-space:nowrap}
+.atab.on{background:rgba(79,209,197,.14);border-color:var(--s400);color:var(--s400)}
+.lab{display:grid;grid-template-columns:1fr;gap:14px}
+.lab>div:last-child{order:-1}
+@media(min-width:760px){.lab>div:last-child{order:0}}
+.awho{font-size:13.5px;color:var(--n300);padding:14px 16px;border-radius:14px;background:rgba(224,122,95,.07);border:1px solid rgba(224,122,95,.2)}
+.awho b{color:var(--t400)}
+.flowl{position:relative;padding-left:4px}
+.node{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--n900);border:1px solid rgba(255,255,255,.06);margin-bottom:8px;position:relative;transition:all .4s;opacity:.45}
+.node.on{opacity:1;border-color:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.02),0 10px 30px -12px currentColor;transform:translateX(4px)}
+.node.past{opacity:.85}
+.node .ni{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:rgba(255,255,255,.05)}
+.node .nk{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.node b{display:block;font-size:14px;color:var(--n50);margin:1px 0 2px}
+.node p{font-size:12.5px;color:var(--n400)}
+.node:not(:last-child)::after{content:'';position:absolute;left:30px;bottom:-9px;width:2px;height:9px;background:var(--n700)}
+.phone{width:100%;max-width:300px;margin:0 auto;border-radius:34px;padding:10px;background:#1b1916;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px -25px rgba(79,209,197,.35)}
+.ph-in{border-radius:26px;overflow:hidden;background:#0b141a;height:330px;display:flex;flex-direction:column}
+.cur{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--n900);border:1px solid currentColor;min-height:96px;animation:pdvIn .4s ease}
+.cur .nk{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.cur b{display:block;font-size:15px;color:var(--n50);margin:2px 0}
+.cur p{font-size:13px;color:var(--n400)}
+.schips{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.schips span{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--n900);border:1px solid rgba(255,255,255,.08);opacity:.4;transition:all .3s}
+.schips span.on{opacity:1;transform:scale(1.15);border-color:currentColor;box-shadow:0 6px 18px -6px currentColor}
+.schips span.past{opacity:.85}
+.flowl{display:none}
+@media(min-width:760px){.flowl{display:block}.cur,.schips{display:none}.ph-in{height:420px}}
+.ph-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#1f2c33;color:#e9edef;font-size:13px}
+.ph-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sand),var(--t500));display:flex;align-items:center;justify-content:center;font-size:14px}
+.ph-top small{display:block;font-size:10.5px;color:#8696a0}
+.ph-chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:7px;overflow:hidden;justify-content:flex-end;background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:14px 14px}
+.bub{max-width:86%;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.45;animation:bubIn .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bubIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+.bub.out{align-self:flex-start;background:#202c33;color:#e9edef;border-top-left-radius:2px}
+.bub.in{align-self:flex-end;background:#005c4b;color:#e9edef;border-top-right-radius:2px}
+.bub.sys{align-self:center;background:rgba(242,204,143,.14);color:var(--sand);font-size:11px;font-weight:600;border-radius:100px;padding:5px 12px;text-align:center}
+.bub.mail{align-self:flex-start;background:#fff;color:#222;border-left:3px solid var(--t500)}
+.bub.mail small{display:block;font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ares{font-size:14px;color:var(--n200);padding:14px 16px;border-radius:14px;background:rgba(76,175,100,.08);border:1px solid rgba(76,175,100,.3)}
+.ares b{color:var(--g400)}
+.replay{display:block;margin:6px auto 0;background:none;border:1px solid rgba(255,255,255,.15);color:var(--n300);font-family:var(--sans);font-size:12px;padding:8px 14px;border-radius:100px;cursor:pointer}
+
+/* CYCLE */
+.cyc{max-width:360px;margin:0 auto}
+.cyc svg{width:100%;display:block}
+.cyc-r{animation:spin 26s linear infinite;transform-origin:200px 200px}
+
+/* CASES */
+.case{background:var(--n900);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.case-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--n800)}
+.case-h b{font-size:14px}
+.badge-g{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(76,175,100,.12);color:var(--g400);white-space:nowrap}
+.cm4{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.04)}
+.cm4 div{background:var(--n900);padding:14px 8px;text-align:center}
+.cm4 b{display:block;font-family:var(--serif);font-size:22px;color:var(--g400);line-height:1.1}
+.cm4 span{font-size:10px;color:var(--n500);text-transform:uppercase;letter-spacing:.05em}
+
+/* MARKETING INVEST + PAY TIMELINE */
+.mk-inv{background:var(--n900);border:1px solid rgba(79,209,197,.3);border-radius:22px;padding:24px 22px}
+.mk-inv .inv-k{color:var(--s400)}
+.paytl{margin-top:22px;position:relative}
+.ptl{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.ptl:last-child{border-bottom:none}
+.ptl .dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:16px}
+.ptl.e .dot{background:rgba(242,204,143,.12);color:var(--sand);border:1px solid rgba(242,204,143,.35)}
+.ptl.m .dot{background:rgba(79,209,197,.1);color:var(--s400);border:1px solid rgba(79,209,197,.35)}
+.ptl b{display:block;font-size:14px}
+.ptl small{font-size:12px;color:var(--n500)}
+.ptl .v{font-family:var(--serif);font-size:19px;font-weight:600;white-space:nowrap}
+.ptl.e .v{color:var(--sand)}.ptl.m .v{color:var(--s400)}
+.cap{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(242,204,143,.1),rgba(79,209,197,.1));font-size:14px;color:var(--n100);text-align:center}
+
+/* FAQ */
+.fq{background:var(--n900);border:1px solid rgba(255,255,255,.07);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.fq-q{display:flex;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer;font-size:14.5px;font-weight:500}
+.fq-q i{font-style:normal;color:var(--sand);font-size:20px;transition:transform .3s;line-height:1}
+.fq.open .fq-q i{transform:rotate(45deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s}
+.fq.open .fq-a{max-height:420px}
+.fq-a p{padding:0 18px 16px;font-size:14px;color:var(--n400)}
+
+/* FINAL */
+.final{text-align:center;padding:100px 20px;background:radial-gradient(ellipse 90% 60% at 50% 50%,rgba(224,122,95,.12),transparent 70%)}
+.final h2{font-family:var(--serif);font-size:clamp(32px,7.5vw,56px);font-weight:400;line-height:1.08;margin-bottom:16px}
+.final p{font-size:15px;color:var(--n400);max-width:480px;margin:0 auto}
+.final .cta-btn{max-width:380px;margin:30px auto 0}
+footer{padding:36px 20px calc(36px + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid rgba(255,255,255,.05);font-size:12px;color:var(--n600)}
+footer b{display:block;font-family:var(--serif);font-size:17px;color:var(--n400);font-weight:400;margin-bottom:4px}
+
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(15,13,11,.97);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ov.on{display:block}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:501}
+.ov-in{position:relative;z-index:502;max-width:480px;margin:0 auto;padding:64px 20px 48px;text-align:center}
+.ring{width:72px;height:72px;border-radius:50%;background:rgba(242,204,143,.12);border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+.ring svg{width:32px;stroke:var(--sand);stroke-width:2.5;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:drawc .5s ease forwards .35s}
+.ov h2{font-family:var(--serif);font-size:30px;font-weight:400;margin-bottom:6px}
+.ov-in>p{font-size:14px;color:var(--n400);margin-bottom:28px}
+.fw{text-align:left}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--n500);margin-bottom:6px}
+.fg input,.fg textarea{width:100%;background:var(--n800);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--n100);font-family:var(--sans);font-size:15px;padding:13px 15px;outline:none;-webkit-appearance:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--sand)}
+.radio{display:flex;gap:10px;align-items:center;padding:13px 14px;border-radius:12px;background:var(--n800);margin-bottom:6px;font-size:13.5px;cursor:pointer;border:1px solid transparent}
+.radio:has(input:checked){border-color:var(--sand);background:rgba(242,204,143,.08)}
+.radio input{accent-color:var(--t500);width:18px;height:18px}
+.acc{display:flex;gap:12px;padding:15px;border-radius:12px;background:rgba(224,122,95,.08);border:1px solid rgba(224,122,95,.25);margin:16px 0 20px;cursor:pointer}
+.acc input{width:18px;height:18px;accent-color:var(--t500);flex-shrink:0;margin-top:3px}
+.acc span{font-size:13px;color:var(--n400)}
+.sub{width:100%;background:var(--t500);color:#fff;font-family:var(--sans);font-size:15px;font-weight:700;padding:16px;border-radius:100px;border:none;cursor:pointer}
+.okb{display:none;padding:28px;border-radius:18px;background:rgba(79,209,197,.07);border:1px solid rgba(79,209,197,.25)}
+.okb.on{display:block}
+.okb h3{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--s400);margin-bottom:8px}
+.okb p{font-size:14px;color:var(--n400)}
+.back{background:none;border:none;color:var(--n500);font-family:var(--sans);font-size:13px;cursor:pointer;margin-top:18px;padding:8px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes drawc{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+
+@media(min-width:760px){
+  .wrap{padding:0 40px}nav{padding:18px 40px}
+  .chaps{grid-template-columns:1fr 1fr}
+  .gl-grid{grid-template-columns:1fr 1fr}
+  .chaos-grid{grid-template-columns:1fr 1fr 1fr}
+  .simple{grid-template-columns:repeat(4,1fr)}
+  .feat{grid-template-columns:1fr 1fr}
+  .moments{grid-template-columns:1fr 1fr 1fr}
+  .gain{grid-template-columns:1fr 1fr}
+  .cm4{grid-template-columns:repeat(4,1fr)}
+  .story{grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:0 auto;padding:0 40px}
+  .story-vis{top:16vh;height:fit-content;background:none}
+  .lab{grid-template-columns:1.1fr 1fr;align-items:start}
+  .lab .phone{position:sticky;top:90px}
+  .hz-head{padding-top:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav id="nav"><span class="nav-logo">Nexxo Digital × Organum</span><a href="#investimento" class="nav-pill">Investimento</a></nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div class="orb orb1" data-speed=".25"></div><div class="orb orb2" data-speed="-.18"></div><div class="orb orb3" data-speed=".4"></div>
+  <svg class="thread" viewBox="0 0 400 800" preserveAspectRatio="none"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cc8f"/><stop offset=".5" stop-color="#e07a5f"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs><path d="M-20,120 C120,40 160,260 60,330 C-40,400 260,420 330,520 C400,620 120,700 180,820"/></svg>
+  <div class="hero-in">
+    <span class="chapter"><i></i>Capítulo 1 de 2 · Fundação digital</span>
+    <h1 class="split" data-split>Primeiro, a casa em ordem. Depois, o mundo entra.</h1>
+    <p class="hero-sub">Proposta para <strong>Mica Matos</strong>: implantação completa do ERP Bling no ateliê, ligando a loja física, a loja virtual e os marketplaces num só lugar. A base que vai sustentar todo o crescimento.</p>
+    <div class="chips"><span class="chip"><b>30 dias</b> de implantação</span><span class="chip"><b>1</b> sistema para tudo</span><span class="chip"><b>4</b> canais sincronizados</span><span class="chip">Equipe <b>treinada</b></span></div>
+  </div>
+  <div class="scroll-cue"><div class="mouse"></div>role para ver</div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section>
+  <div class="wrap">
+    <div class="letter rev">
+      <p>Mica,</p>
+      <p>você construiu algo raro: peças com alma, feitas à mão, num lugar que as pessoas visitam para viver algo especial. O que falta não é talento nem produto. <strong>É estrutura.</strong></p>
+      <p>Esta proposta foi pensada em dois capítulos. Hoje falamos do primeiro: organizar a operação do ateliê com um sistema que controla estoque, vendas, caixa e notas fiscais, e que coloca as suas peças à venda em vários lugares sem multiplicar o trabalho de ninguém.</p>
+      <p>No final, você também vai enxergar o segundo capítulo, o marketing. Não para decidir agora, mas para entender para onde essa base vai levar o ateliê.</p>
+      <p class="sig">Pedro Aureliano · Nexxo Digital + Organum</p>
+    </div>
+    <div class="chaps">
+      <div class="chap now rev"><span class="badge">Agora</span><small>Capítulo 1</small><h3>Fundação: ERP Bling</h3><p>Estoque, PDV, marketplaces e notas fiscais num só sistema. É o que você decide hoje.</p></div>
+      <div class="chap later rev d1"><span class="badge">Depois</span><small>Capítulo 2</small><h3>Crescimento: Marketing</h3><p>Site, Google, inteligência artificial, Pinterest, anúncios e automações. Apresentado no final.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAOS -> ORDEM ============ -->
+<section class="chaos" id="chaos">
+  <div class="chaos-pin">
+    <div class="chaos-titles">
+      <div class="ct ct1"><span class="eyebrow ter">Continue rolando</span><h2>Sem sistema, a loja vive<br>de memória e improviso.</h2></div>
+      <div class="ct ct2"><span class="eyebrow sea">Com o Bling</span><h2>Cada coisa no seu lugar.<br><em class="s">Automaticamente.</em></h2></div>
+    </div>
+    <div class="chaos-grid" id="chaosGrid">
+      <div class="cc"><span class="ico">📒</span><p class="a">Estoque anotado no caderno</p><p class="b">Estoque contado pelo sistema, peça por peça</p></div>
+      <div class="cc"><span class="ico">📊</span><p class="a">Planilha que ninguém atualiza</p><p class="b">Relatórios prontos, sempre atualizados</p></div>
+      <div class="cc"><span class="ico">💬</span><p class="a">Venda combinada no WhatsApp e esquecida</p><p class="b">Toda venda registrada, de qualquer canal</p></div>
+      <div class="cc"><span class="ico">📦</span><p class="a">Pedido online que pega a peça da vitrine</p><p class="b">Pedidos online chegam no mesmo painel</p></div>
+      <div class="cc"><span class="ico">🧾</span><p class="a">Nota fiscal feita à mão, uma por uma</p><p class="b">Nota emitida no fechamento da venda</p></div>
+      <div class="cc"><span class="ico">⚠️</span><p class="a">A mesma peça vendida duas vezes</p><p class="b">Peça esgotada some de todos os canais</p></div>
+    </div>
+    <div class="chaos-bar"><i id="chaosBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ GLOSSÁRIO ============ -->
+<section>
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Sem tecniquês</span><h2>Quatro palavras que você vai ouvir.<br><em class="d">E o que elas fazem por você.</em></h2></div>
+    <div class="gl-grid">
+      <div class="gl rev"><span class="big">🧠</span><small>ERP · o Bling</small><h3>O cérebro da loja</h3><p>Um único sistema onde vivem produtos, preços, estoque, vendas, caixa e notas fiscais. Tudo o que acontece no ateliê passa por ele.</p><p class="ex">Como um caderno de controle que se atualiza sozinho, nunca se perde e mostra tudo numa tela.</p></div>
+      <div class="gl rev d1"><span class="big">🏪</span><small>Estoque físico</small><h3>O que está na prateleira</h3><p>A quantidade real de cada peça dentro do ateliê, controlada pelo sistema a cada venda e a cada reposição.</p><p class="ex">Existem 5 bolsas de palha na loja. O Bling sabe, sem ninguém precisar contar.</p></div>
+      <div class="gl rev"><span class="big">🌐</span><small>Estoque virtual</small><h3>O que aparece à venda na internet</h3><p>A quantidade que a Shopee, o Mercado Livre e a loja virtual mostram para o cliente. Ela segue o estoque físico sozinha.</p><p class="ex">Vendeu uma no balcão? A internet passa a mostrar 4, sem ninguém mexer.</p></div>
+      <div class="gl rev d1"><span class="big">💳</span><small>PDV · ponto de venda</small><h3>O caixa inteligente</h3><p>A tela onde a vendedora registra a venda no balcão. Baixa o estoque, emite a nota e guarda o contato do cliente.</p><p class="ex">Cada venda no balcão vira informação para vender de novo depois.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUB ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Como tudo se conecta</span><h2>Um centro. Todos os canais<br>conversando em tempo real.</h2><p>Cada ponto luminoso que viaja nas linhas é uma informação: uma venda, um pedido, uma atualização de estoque. Tudo passa pelo Bling e volta corrigido para todos os canais.</p></div>
+    <div class="hub rev">
+      <svg viewBox="0 0 400 400" aria-label="Bling conectado aos canais">
+        <defs><radialGradient id="hg"><stop offset="0" stop-color="#f2cc8f" stop-opacity=".45"/><stop offset="1" stop-color="#f2cc8f" stop-opacity="0"/></radialGradient></defs>
+        <g stroke="#f2cc8f" stroke-width="1.6" opacity=".55" fill="none">
+          <path id="l1" class="flow" d="M200,200 L200,58"/><path id="l2" class="flow" d="M200,200 L332,128"/><path id="l3" class="flow" d="M200,200 L332,272"/>
+          <path id="l4" class="flow" d="M200,200 L200,342"/><path id="l5" class="flow" d="M200,200 L68,272"/><path id="l6" class="flow" d="M200,200 L68,128"/>
+        </g>
+        <g fill="#f2cc8f">
+          <circle r="4"><animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l2"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+          <circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l3"/></animateMotion></circle>
+          <circle r="4" fill="#4fd1c5"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
+          <circle r="4" fill="#4fd1c5"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
+          <circle r="4" fill="#4fd1c5"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
+        </g>
+        <circle cx="200" cy="200" r="82" fill="url(#hg)" class="halo"/>
+        <circle cx="200" cy="200" r="50" fill="#221e1a" stroke="#f2cc8f" stroke-width="2"/>
+        <text x="200" y="198" text-anchor="middle" fill="#f2cc8f" font-family="Georgia,serif" font-size="21" font-weight="600">Bling</text>
+        <text x="200" y="216" text-anchor="middle" fill="#9b948a" font-family="sans-serif" font-size="10">cérebro da loja</text>
+        <g font-family="sans-serif" text-anchor="middle">
+          <circle cx="200" cy="58" r="35" fill="#171411" stroke="#e07a5f" stroke-width="1.5"/><text x="200" y="56" font-size="17">🏪</text><text x="200" y="73" fill="#bdb6ab" font-size="9">Loja física · PDV</text>
+          <circle cx="332" cy="128" r="35" fill="#171411" stroke="#e07a5f" stroke-width="1.5"/><text x="332" y="126" font-size="17">🛒</text><text x="332" y="143" fill="#bdb6ab" font-size="9">Shopee</text>
+          <circle cx="332" cy="272" r="35" fill="#171411" stroke="#e07a5f" stroke-width="1.5"/><text x="332" y="270" font-size="17">📦</text><text x="332" y="287" fill="#bdb6ab" font-size="9">Mercado Livre</text>
+          <circle cx="200" cy="342" r="35" fill="#171411" stroke="#4fd1c5" stroke-width="1.5"/><text x="200" y="340" font-size="17">🌐</text><text x="200" y="357" fill="#bdb6ab" font-size="9">Loja virtual</text>
+          <circle cx="68" cy="272" r="35" fill="#171411" stroke="#4fd1c5" stroke-width="1.5"/><text x="68" y="270" font-size="17">🧾</text><text x="68" y="287" fill="#bdb6ab" font-size="9">Notas fiscais</text>
+          <circle cx="68" cy="128" r="35" fill="#171411" stroke="#4fd1c5" stroke-width="1.5"/><text x="68" y="126" font-size="17">📊</text><text x="68" y="143" fill="#bdb6ab" font-size="9">Relatórios</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULADOR ============ -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Experimente agora</span><h2>Venda uma peça e veja<br>o estoque se ajustar sozinho.</h2><p>Não importa onde a venda aconteça: em segundos, todos os canais mostram a mesma quantidade. É isso que acaba com a peça vendida duas vezes.</p></div>
+    <div class="sim rev">
+      <div class="sim-h"><b>Simulador de estoque integrado</b><span>Exemplo ilustrativo de como o Bling funciona</span></div>
+      <div class="sim-p"><div class="thumb">👜</div><div><b>Bolsa de palha artesanal</b><span>Feita à mão no ateliê · alça de couro</span></div></div>
+      <div class="chs">
+        <div class="ch" data-ch="loja"><p class="ch-n">Loja física</p><p class="ch-s">5</p><p class="ch-st">À VENDA</p></div>
+        <div class="ch" data-ch="shopee"><p class="ch-n">Shopee</p><p class="ch-s">5</p><p class="ch-st">À VENDA</p></div>
+        <div class="ch" data-ch="ml"><p class="ch-n">Mercado Livre</p><p class="ch-s">5</p><p class="ch-st">À VENDA</p></div>
+        <div class="ch" data-ch="site"><p class="ch-n">Loja virtual</p><p class="ch-s">5</p><p class="ch-st">À VENDA</p></div>
+      </div>
+      <div class="sbtns"><button class="sbtn" data-sell="loja">Vender no balcão</button><button class="sbtn" data-sell="shopee">Vender na Shopee</button><button class="sbtn" data-sell="ml">Vender no Mercado Livre</button></div>
+      <div class="slog" id="slog">Toque em um botão para registrar uma venda.</div>
+      <button class="sreset" id="sreset">Reiniciar simulação</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PDV STORY ============ -->
+<section style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">O caixa da loja</span><h2>Um PDV que qualquer pessoa<br><em class="d">aprende numa tarde.</em></h2><p>O PDV do Bling é um caixa padrão de mercado: botões grandes, poucos passos, o mesmo jeito de qualquer loja. Role devagar e acompanhe uma venda do começo ao fim.</p></div>
+  </div>
+  <div class="story">
+    <div class="story-vis">
+      <div class="pdv"><div class="pdv-top"><span>PDV · ATELIÊ</span><span id="pdvClock">10:42</span></div><div class="pdv-body" id="pdvBody"></div></div>
+      <div class="pdv-dots" id="pdvDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="story-steps wrap" style="padding:0 20px">
+      <div class="st on" data-s="0"><div class="st-card"><p class="st-n">Passo 1 · Abrir o caixa</p><h3>Um clique para começar o dia.</h3><p>A vendedora abre o caixa informando o troco inicial. A partir daí, cada venda fica registrada no nome dela, no horário certo.</p><p class="tip">Fim da dúvida "quanto tinha no caixa de manhã?"</p></div></div>
+      <div class="st" data-s="1"><div class="st-card"><p class="st-n">Passo 2 · Registrar a peça</p><h3>Bipa a etiqueta ou digita o nome.</h3><p>Com leitor de código, é só apontar para a etiqueta. Sem leitor, digita "bolsa" e escolhe na lista, com foto e preço. Tamanho e cor já vêm do cadastro.</p><p class="tip">Ninguém precisa decorar preço nem procurar em caderno.</p></div></div>
+      <div class="st" data-s="2"><div class="st-card"><p class="st-n">Passo 3 · Receber</p><h3>Pix, cartão ou dinheiro. Um toque.</h3><p>A vendedora escolhe a forma de pagamento e o sistema calcula o troco quando for em dinheiro. Dá para dividir o pagamento entre formas diferentes.</p><p class="tip">No fim do dia, o caixa bate sozinho por forma de pagamento.</p></div></div>
+      <div class="st" data-s="3"><div class="st-card"><p class="st-n">Passo 4 · Guardar o cliente</p><h3>O turista deixa o WhatsApp.</h3><p>Em troca de um cupom para a próxima compra, a vendedora pede o nome e o WhatsApp. Esse contato vai ser ouro no Capítulo 2.</p><p class="tip">Hoje o turista compra e some. Com isso, ele vira cliente para sempre.</p></div></div>
+      <div class="st" data-s="4"><div class="st-card"><p class="st-n">Passo 5 · Pronto</p><h3>Nota emitida. Estoque atualizado em todo lugar.</h3><p>Ao finalizar, o Bling emite a nota fiscal ao consumidor, baixa a peça do estoque físico e atualiza a Shopee, o Mercado Livre e a loja virtual ao mesmo tempo.</p><p class="tip">A vendedora fez uma venda. O sistema fez o resto.</p></div></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:20px">
+    <div class="simple">
+      <div class="sp rev"><span>🖥️</span><b>Padrão de mercado</b><p>Funciona como o caixa de qualquer loja. Nada estranho.</p></div>
+      <div class="sp rev d1"><span>👆</span><b>Botões grandes</b><p>Pensado para usar rápido, com fila no balcão.</p></div>
+      <div class="sp rev d2"><span>📱</span><b>Computador ou tablet</b><p>Roda no equipamento que fizer mais sentido no ateliê.</p></div>
+      <div class="sp rev d3"><span>🔗</span><b>Ligado a tudo</b><p>Cada venda no balcão conversa com a internet na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UM DIA (HORIZONTAL) ============ -->
+<section class="hz" id="hz">
+  <div class="hz-pin">
+    <div class="hz-head"><span class="eyebrow">Um dia no ateliê com o Bling</span><h2>Role e acompanhe o relógio.</h2>
+      <div class="clock"><span class="clock-t" id="clockT">08:00</span><div class="clock-bar"><i id="clockBar"></i></div></div></div>
+    <div class="hz-track" id="hzTrack">
+      <div class="hz-card" data-h="08:00"><span class="hr">08:00</span><span class="em">🔑</span><h3>O caixa abre</h3><p>Troco conferido e registrado. O dia começa com números claros.</p><p class="res">Controle desde o primeiro minuto</p></div>
+      <div class="hz-card" data-h="10:30"><span class="hr">10:30</span><span class="em">🧳</span><h3>Turista leva duas peças</h3><p>Venda no PDV, nota emitida, contato guardado, estoque baixado.</p><p class="res">Uma venda, quatro tarefas feitas sozinhas</p></div>
+      <div class="hz-card" data-h="11:15"><span class="hr">11:15</span><span class="em">🛒</span><h3>Chega um pedido da Shopee</h3><p>O pedido aparece no Bling com os dados de envio. É só separar, embalar e despachar.</p><p class="res">Sem copiar endereço, sem erro</p></div>
+      <div class="hz-card" data-h="13:40"><span class="hr">13:40</span><span class="em">🔔</span><h3>Alerta de estoque baixo</h3><p>Um modelo chegou ao mínimo que você definiu. O Bling avisa antes de acabar.</p><p class="res">Reposição antes de perder venda</p></div>
+      <div class="hz-card" data-h="16:00"><span class="hr">16:00</span><span class="em">📦</span><h3>Venda no Mercado Livre</h3><p>Mesmo estoque, sem conflito com a loja. A última peça sai de todos os canais.</p><p class="res">Nunca mais vender o que não tem</p></div>
+      <div class="hz-card" data-h="18:00"><span class="hr">18:00</span><span class="em">📊</span><h3>Fechamento do caixa</h3><p>Quanto vendeu, em qual canal, por qual forma de pagamento e quais peças saíram mais.</p><p class="res">Decisões com base em números, não em achismo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEO NO CADASTRO ============ -->
+<section>
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">O detalhe que quase ninguém faz</span><h2>Cada produto já nasce<br><em class="d">pronto para ser encontrado.</em></h2><p>Nos marketplaces, aparece primeiro quem descreve melhor o produto. Por isso não vamos só cadastrar: vamos escrever cada título e cada descrição com técnica de SEO, a mesma que usamos em sites que ranqueiam no Google.</p></div>
+    <div class="seo-box rev" id="seoBox">
+      <p class="seo-lbl" id="seoLbl">Cadastro comum</p>
+      <p class="seo-title"><span class="typing" id="seoT">Bolsa palha</span></p>
+      <div class="seo-tags" id="seoTags"></div>
+      <div class="search">
+        <div class="search-bar">🔎 <span>bolsa de palha artesanal</span></div>
+        <div class="results" id="results">
+          <div class="res-it" data-p="0"><span class="rt">👜</span><div><b>Bolsa Feminina Praia Kit</b><span>Loja genérica</span></div><span class="pos">1º</span></div>
+          <div class="res-it" data-p="1"><span class="rt">👝</span><div><b>Bolsa Palha Grande Promoção</b><span>Revendedor</span></div><span class="pos">2º</span></div>
+          <div class="res-it" data-p="2"><span class="rt">🎒</span><div><b>Bolsa Ombro Verão</b><span>Importado</span></div><span class="pos">3º</span></div>
+          <div class="res-it me" data-p="3"><span class="rt">🧺</span><div><b>Bolsa palha</b><span>Seu ateliê</span></div><span class="pos">página 3</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note rev">Simulação ilustrativa. Os textos finais serão criados a partir das suas peças reais.</p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">O que você passa a enxergar</span><h2>O ateliê inteiro<br>numa tela só.</h2><p>Hoje, saber quanto o ateliê vendeu no mês, em qual canal e qual peça sai mais exige tempo e paciência. Com o Bling, essa resposta está a um clique.</p></div>
+    <div class="dash rev" id="dash">
+      <div class="dash-top"><div><small>Vendas do mês por canal</small><div class="kv">Exemplo</div></div><small>dados ilustrativos</small></div>
+      <div class="dbar"><div class="dbar-l"><span>🏪 Loja física</span><span>48%</span></div><div class="dbar-t"><i data-w="48" style="background:var(--sand)"></i></div></div>
+      <div class="dbar"><div class="dbar-l"><span>🛒 Shopee</span><span>22%</span></div><div class="dbar-t"><i data-w="22" style="background:var(--t400)"></i></div></div>
+      <div class="dbar"><div class="dbar-l"><span>📦 Mercado Livre</span><span>17%</span></div><div class="dbar-t"><i data-w="17" style="background:#efb98a"></i></div></div>
+      <div class="dbar"><div class="dbar-l"><span>🌐 Loja virtual</span><span>13%</span></div><div class="dbar-t"><i data-w="13" style="background:var(--s400)"></i></div></div>
+      <div class="dash-alert"><span>🔔</span><span><strong>Estoque baixo:</strong> Bolsa de palha P · restam 2 unidades</span></div>
+    </div>
+    <div class="feat">
+      <div class="ft rev"><span>🧾</span><div><b>Notas fiscais automáticas</b><p>Emitidas na venda, no balcão ou na internet, e organizadas para o seu contador.</p></div></div>
+      <div class="ft rev d1"><span>🔔</span><div><b>Alerta de reposição</b><p>Você define o estoque mínimo de cada peça e o sistema avisa antes de faltar.</p></div></div>
+      <div class="ft rev"><span>💰</span><div><b>Contas a pagar e a receber</b><p>Fornecedores, repasses dos marketplaces e recebimentos num só controle.</p></div></div>
+      <div class="ft rev d1"><span>🏆</span><div><b>Ranking de peças</b><p>O que mais vende, o que encalha e onde cada peça vende melhor.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTREGA EM 30 DIAS ============ -->
+<section>
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Plano de implantação</span><h2>Do contrato assinado<br>ao ateliê rodando no Bling.</h2><p>O prazo de 30 dias começa quando a documentação estiver completa. Assim conseguimos cumprir sem surpresas.</p></div>
+    <div class="tl" id="tl30">
+      <div class="tl-line"><i id="tlLine"></i></div>
+      <div class="tl-i pay rev"><p class="tl-w">Assinatura</p><b>Contrato e primeira parcela</b><p>Agendamos a reunião de início e enviamos a lista do que precisamos.</p></div>
+      <div class="tl-i rev"><p class="tl-w">Semana 0</p><b>Documentação e contagem do estoque</b><p>Dados da empresa, lista de produtos, fotos, acessos e contagem inicial das peças.</p></div>
+      <div class="tl-i rev"><p class="tl-w">Semana 1</p><b>Bling configurado</b><p>Conta em nome da empresa, dados fiscais ajustados com o seu contador, categorias e variações definidas.</p></div>
+      <div class="tl-i rev"><p class="tl-w">Semana 2</p><b>Cadastro completo com SEO</b><p>Todas as peças, tamanhos, cores, fotos, preços, títulos e descrições otimizados.</p></div>
+      <div class="tl-i rev"><p class="tl-w">Semana 3</p><b>Marketplaces e estoque integrados</b><p>Publicação na Shopee, no Mercado Livre e na loja virtual, com estoque físico e virtual sincronizados e testados.</p></div>
+      <div class="tl-i rev"><p class="tl-w">Semana 4</p><b>PDV na loja e treinamento</b><p>Caixa funcionando dentro do Bling, treinamento prático com a equipe no ateliê e vídeos curtos para consulta.</p></div>
+      <div class="tl-i pay rev"><p class="tl-w">Dia 30 · Entrega</p><b>Relatório de entrega e parcela final</b><p>Você recebe um documento com tudo o que foi feito, em linguagem simples. A loja passa a operar 100% no Bling.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">A sua parte</span><h2>O que precisamos de você.<br><em class="d">Toque para marcar.</em></h2></div>
+    <div class="rev">
+      <div class="ckbar"><i id="ckFill"></i></div><p class="ckc" id="ckc"></p>
+      <div class="ck"><span class="ckb">✓</span><div><b>Dados da empresa</b><span>CNPJ, razão social, endereço e inscrição estadual.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Certificado digital A1</b><span>Para emitir nota fiscal. Se não tiver, orientamos a emissão.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Contato do contador</b><span>Para configurar impostos e notas do jeito certo.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Lista de produtos</b><span>Nome, preço, tamanhos, cores e quantidades. Pode ser planilha ou foto do caderno.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Fotos das peças</b><span>As que vocês já produzem. Ajudamos a organizar.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Contas da Shopee e do Mercado Livre</b><span>Acesso às existentes ou autorização para criarmos em nome da empresa.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Acesso à loja virtual atual</b><span>Se existir, para integrar ao Bling.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Equipamento do caixa</b><span>Computador ou tablet. Indicamos impressora e leitor de código se precisar.</span></div></div>
+      <div class="ck"><span class="ckb">✓</span><div><b>Agenda do treinamento</b><span>Dois encontros com a equipe que vai usar o PDV.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVESTIMENTO ERP ============ -->
+<section id="investimento">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Investimento · Capítulo 1</span><h2>Para começar,<br><em class="d">metade agora, metade na entrega.</em></h2><p>Você só paga a segunda parte quando o ateliê estiver funcionando no Bling. Escolha a forma que fica melhor para o caixa.</p></div>
+    <div class="glow rev"><div class="glow-in">
+      <p class="inv-k">Implantação do ERP Bling</p>
+      <h3 class="inv-h">Fundação digital do ateliê</h3>
+      <div class="start"><span class="lbl" id="startLbl">Na assinatura do contrato</span><span class="val" id="startVal">R$ 1.250</span><span class="cond" id="startCond">e mais R$ 1.250 na entrega</span></div>
+      <p class="inv-total">Valor total da implantação: R$ 2.500</p>
+      <div class="ptabs" id="ptabs">
+        <button class="ptab on" data-p="a">50% + 50%</button>
+        <button class="ptab" data-p="b">2x sem juros no cartão</button>
+        <button class="ptab" data-p="c">Até 10x no cartão</button>
+      </div>
+      <div class="pplan" id="pplan"></div>
+      <div class="daily">Na prática, são cerca de <b>R$ 83 por dia</b> durante os 30 dias de implantação, para tirar o ateliê do improviso de uma vez.</div>
+      <ul class="gets">
+        <li>Bling configurado com dados fiscais e notas</li>
+        <li>Todos os produtos e variações cadastrados com SEO</li>
+        <li>Integração com Shopee, Mercado Livre e loja virtual</li>
+        <li>Estoque físico e virtual sincronizados</li>
+        <li>PDV instalado e funcionando na loja</li>
+        <li>Treinamento presencial da equipe e vídeos de consulta</li>
+        <li>Relatório de entrega e suporte por WhatsApp durante a implantação</li>
+      </ul>
+      <button class="cta-btn" data-accept>Quero começar a fundação →</button>
+    </div></div>
+    <div class="optc rev"><b>Gestão contínua do ERP</b><span class="pr">R$ 500/mês</span><p>Opcional, a partir da entrega. Cadastro de novas coleções com SEO, manutenção das integrações, ajustes de estoque, suporte à equipe e relatório mensal de vendas por canal.</p></div>
+    <p class="outside rev"><strong>Não incluso, pago direto por você:</strong> assinatura mensal do Bling, taxas dos marketplaces, certificado digital e equipamentos do caixa. Indicamos sempre a opção de melhor custo-benefício.</p>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 2 ============ -->
+<div class="ch2" id="cap2">
+  <span class="chapter rev"><i></i>Capítulo 2 · Depois da fundação</span>
+  <h2 class="rev">Com a casa em ordem,<br><em class="s">o ateliê ganha o mundo.</em></h2>
+  <p class="rev">Você não precisa decidir isso hoje. Mas vale enxergar agora para onde o Bling leva o ateliê, porque é aqui que está a nossa maior especialidade. São seis pilares, cada um com um papel claro.</p>
+</div>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+
+    <!-- 1 SITE -->
+    <div class="pil">
+      <p class="pil-n rev">01</p>
+      <h3 class="rev">Um site novo que vende<br>sem pagar comissão.</h3>
+      <p class="rev">Nos marketplaces, cada venda tem uma comissão. No site próprio, a venda é inteira do ateliê. Vamos refazer o site com a metodologia Organum: rápido no celular, bonito como as peças, conectado ao Bling e construído para aparecer no Google.</p>
+      <div class="stage rev" data-stage>
+        <div class="br"><div class="br-top"><i></i><i></i><i></i><span>seuatelie.com.br</span></div>
+          <div class="br-body"><div class="bk bk1"></div><div class="bk bk2" style="transition-delay:.15s">Peças feitas à mão em Porto de Galinhas</div><div class="bk bk3" style="transition-delay:.3s"><div>👜</div><div>👗</div><div>🏺</div></div><div class="bk bk4" style="transition-delay:.45s">Comprar agora</div></div></div>
+        <div class="gauge"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#322d27" stroke-width="7"/><circle class="gauge-c" cx="40" cy="40" r="32" fill="none" stroke="#4caf64" stroke-width="7" stroke-linecap="round" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" fill="#4caf64" font-family="Georgia" font-size="18" font-weight="600">90+</text></svg><p><strong>Nota de velocidade acima de 90.</strong> Site lento perde cliente e posição no Google. O nosso nasce aprovado.</p></div>
+      </div>
+      <div class="gain rev"><div><i>→</i>Estoque do site vem do Bling: o que esgota na loja, esgota no site</div><div><i>→</i>Uma página contando a história do ateliê e do seu trabalho</div><div><i>→</i>Base para anúncios, Google e automações</div><div><i>→</i>Venda direta, com margem maior que no marketplace</div></div>
+    </div>
+
+    <!-- 2 ENTIDADE -->
+    <div class="pil">
+      <p class="pil-n rev">02</p>
+      <h3 class="rev">Ensinar o Google e as IAs<br>que o ateliê existe.</h3>
+      <p class="rev">ChatGPT, Gemini e Google consultam bancos de dados para saber quem é quem. Vamos registrar o ateliê como uma "entidade" nesses bancos e ligar cada referência: os anúncios nos marketplaces, o Google Maps, o Instagram, o Pinterest e o site. Quanto mais pontos ligados, mais confiança. Role e veja a rede se formar.</p>
+      <div class="stage kg rev" id="kg">
+        <svg viewBox="0 0 400 320">
+          <g stroke="#4fd1c5" stroke-width="1.4" fill="none" opacity=".7">
+            <path class="kg-l" pathLength="1" d="M200,160 L200,40"/><path class="kg-l" pathLength="1" d="M200,160 L330,80"/><path class="kg-l" pathLength="1" d="M200,160 L350,190"/>
+            <path class="kg-l" pathLength="1" d="M200,160 L290,285"/><path class="kg-l" pathLength="1" d="M200,160 L110,285"/><path class="kg-l" pathLength="1" d="M200,160 L50,190"/>
+            <path class="kg-l" pathLength="1" d="M200,160 L70,80"/><path class="kg-l" pathLength="1" d="M330,80 L350,190"/><path class="kg-l" pathLength="1" d="M70,80 L50,190"/>
+          </g>
+          <circle cx="200" cy="160" r="40" fill="#221e1a" stroke="#f2cc8f" stroke-width="2"/>
+          <text x="200" y="157" text-anchor="middle" fill="#f2cc8f" font-family="Georgia" font-size="13">Seu</text><text x="200" y="173" text-anchor="middle" fill="#f2cc8f" font-family="Georgia" font-size="13">ateliê</text>
+          <g font-family="sans-serif" font-size="9.5" text-anchor="middle" fill="#dad4ca">
+            <g class="kg-n"><circle cx="200" cy="40" r="24" fill="#171411" stroke="#4fd1c5"/><text x="200" y="44">Google</text></g>
+            <g class="kg-n"><circle cx="330" cy="80" r="24" fill="#171411" stroke="#4fd1c5"/><text x="330" y="84">ChatGPT</text></g>
+            <g class="kg-n"><circle cx="350" cy="190" r="24" fill="#171411" stroke="#4fd1c5"/><text x="350" y="194">Gemini</text></g>
+            <g class="kg-n"><circle cx="290" cy="285" r="24" fill="#171411" stroke="#e07a5f"/><text x="290" y="289">Shopee</text></g>
+            <g class="kg-n"><circle cx="110" cy="285" r="24" fill="#171411" stroke="#e07a5f"/><text x="110" y="283">Mercado</text><text x="110" y="294">Livre</text></g>
+            <g class="kg-n"><circle cx="50" cy="190" r="24" fill="#171411" stroke="#e07a5f"/><text x="50" y="194">Maps</text></g>
+            <g class="kg-n"><circle cx="70" cy="80" r="24" fill="#171411" stroke="#e07a5f"/><text x="70" y="84">Instagram</text></g>
+          </g>
+        </svg>
+        <p class="note" id="kgTxt">Cada anúncio aberto pelo Bling vira uma referência a mais.</p>
+      </div>
+      <div class="ia rev"><div class="ia-top"><i></i>Assistente de IA · cenário que buscamos</div><div class="ia-q">"Onde comprar artesanato autoral em Porto de Galinhas?"</div><div class="ia-a" id="iaA"></div></div>
+      <p class="note rev">Simulação do objetivo, não uma garantia. A citação por IA depende de entidade, conteúdo e referências, exatamente o que este pilar constrói.</p>
+    </div>
+
+    <!-- 3 GOOGLE MEU NEGÓCIO -->
+    <div class="pil">
+      <p class="pil-n rev">03</p>
+      <h3 class="rev">Ser o primeiro pin<br>quando o turista procura.</h3>
+      <p class="rev">Quem está de férias em Porto de Galinhas abre o Google Maps e busca "ateliê", "artesanato" ou "presente". Vamos otimizar o perfil do ateliê com fotos, categorias, descrição, horários e palavras certas, e criar um fluxo constante de avaliações.</p>
+      <div class="stage rev" data-stage>
+        <div class="map"><div class="sea"></div><span class="pin">📍</span><span class="pin-ring"></span></div>
+        <div class="gmb"><b>Seu ateliê · Porto de Galinhas</b><div class="stars"><span style="font-weight:700">4,9</span><span class="st-wrap">★★★★★<span class="st-fill">★★★★★</span></span><small>avaliações crescendo</small></div><small>Ateliê de artesanato · Aberto agora · Como chegar</small></div>
+      </div>
+      <div class="gain rev"><div><i>→</i>Aparecer em "perto de mim" para quem está na vila</div><div><i>→</i>Avaliações pedidas automaticamente depois de cada compra</div><div><i>→</i>Instagram, Facebook e demais perfis com as mesmas informações</div><div><i>→</i>Confiança antes mesmo de o turista entrar na loja</div></div>
+    </div>
+
+    <!-- 4 PINTEREST -->
+    <div class="pil">
+      <p class="pil-n rev">04</p>
+      <h3 class="rev">Levar a arte do ateliê<br>para onde se busca inspiração.</h3>
+      <p class="rev">Vocês já fazem fotos e demonstrações muito bem. O Pinterest é a plataforma onde as pessoas pesquisam decoração, moda e presentes já pensando em comprar. Cada foto vira um "pin" que leva direto para a peça no site, e continua trazendo visitas por meses.</p>
+      <div class="stage rev" data-stage>
+        <div class="pins">
+          <div class="pn" style="transition-delay:.05s"><div style="height:110px;background:linear-gradient(160deg,#f2cc8f,#e07a5f)">👜</div><em>Salvo</em></div>
+          <div class="pn" style="transition-delay:.2s"><div style="height:70px;background:linear-gradient(160deg,#4fd1c5,#1f7a70)">🏺</div></div>
+          <div class="pn" style="transition-delay:.35s"><div style="height:90px;background:linear-gradient(160deg,#efe8de,#bdb6ab)">🪢</div><em>Salvo</em></div>
+          <div class="pn" style="transition-delay:.12s"><div style="height:80px;background:linear-gradient(160deg,#e07a5f,#7a3a28)">👗</div></div>
+          <div class="pn" style="transition-delay:.28s"><div style="height:120px;background:linear-gradient(160deg,#f2cc8f,#4fd1c5)">🌺</div><em>Salvo</em></div>
+          <div class="pn" style="transition-delay:.42s"><div style="height:75px;background:linear-gradient(160deg,#b8a4f0,#322d27)">💍</div></div>
+        </div>
+      </div>
+      <div class="gain rev"><div><i>→</i>Um canal de descoberta novo, com público que pesquisa para comprar</div><div><i>→</i>Conteúdo que vocês já produzem, aproveitado em mais lugares</div></div>
+    </div>
+
+    <!-- 5 TRÁFEGO -->
+    <div class="pil">
+      <p class="pil-n rev">05</p>
+      <h3 class="rev">Anúncios que encontram<br>o cliente antes, durante e depois.</h3>
+      <p class="rev">Anúncio bom não é o que aparece para todo mundo, é o que aparece para a pessoa certa na hora certa. E, com o Bling e o site rastreando cada venda, sabemos exatamente quanto cada real investido devolveu.</p>
+      <div class="stage rev">
+        <div class="fun"><div class="fl"><span>Vê o anúncio</span><span>muita gente</span></div><div class="fl"><span>Visita o site</span><span>interessados</span></div><div class="fl"><span>Coloca no carrinho</span><span>quase lá</span></div><div class="fl"><span>Compra</span><span>cliente</span></div></div>
+        <div class="loop"><span>🔁</span><div>Quem visitou e não comprou volta a ver a peça em anúncios de lembrete. É o que mais converte.</div></div>
+      </div>
+      <div class="moments">
+        <div class="mo rev"><b>Antes da viagem</b><p>Pessoas planejando férias no litoral de Pernambuco já conhecem o ateliê.</p></div>
+        <div class="mo rev d1"><b>Durante, na vila</b><p>Anúncios para quem está perto, convidando a visitar a loja.</p></div>
+        <div class="mo rev d2"><b>Depois, em casa</b><p>Saudade de Porto? A peça chega pela loja virtual.</p></div>
+      </div>
+    </div>
+
+    <!-- 6 AUTOMAÇÕES -->
+    <div class="pil" style="margin-bottom:30px">
+      <p class="pil-n rev">06</p>
+      <h3 class="rev">O motor que traz<br><em class="s">o cliente de volta sozinho.</em></h3>
+      <p class="rev">No Go High Level montamos uma central com todos os clientes e "receitas" automáticas de mensagens. Cada receita é feita de quatro peças simples. Entenda as peças e depois veja cada receita funcionando no celular.</p>
+      <div class="legend">
+        <div class="lg rev"><b class="k-g">⚡ Gatilho</b>O que dá a partida. Ex.: uma venda no PDV.</div>
+        <div class="lg rev d1"><b class="k-e">⏳ Espera</b>O tempo certo antes do próximo passo. Ex.: 5 dias.</div>
+        <div class="lg rev"><b class="k-m">💬 Mensagem</b>WhatsApp ou e-mail enviado sozinho, com o nome do cliente.</div>
+        <div class="lg rev d1"><b class="k-c">🔀 Condição</b>Uma pergunta: ele comprou? Avaliou? Cada resposta segue um caminho.</div>
+      </div>
+      <div class="rev">
+        <div class="atabs" id="atabs">
+          <button class="atab on" data-a="loja">🏪 Turista na loja</button>
+          <button class="atab" data-a="cart">🛒 Carrinho abandonado</button>
+          <button class="atab" data-a="mkt">📦 Comprador de marketplace</button>
+          <button class="atab" data-a="insta">📸 Seguidor do Instagram</button>
+        </div>
+        <div class="lab" id="lab">
+          <div><p class="awho" id="awho"></p><div class="flowl" id="flowl" style="margin-top:12px"></div></div>
+          <div><div class="phone"><div class="ph-in"><div class="ph-top"><span class="ph-av">🧡</span><div>Seu ateliê<small>mensagens automáticas</small></div></div><div class="ph-chat" id="chat"></div></div></div><div class="schips" id="schips"></div><div class="cur" id="cur"></div><button class="replay" id="replay">↻ Ver de novo</button></div>
+        </div>
+        <p class="ares" id="ares" style="margin-top:14px"></p>
+      </div>
+      <p class="note rev">Nomes, cupons e textos são exemplos. As mensagens finais seguem o tom do ateliê.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CICLO -->
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow ter">A visão completa</span><h2>Quando os dois capítulos se juntam,<br><em class="t">a máquina se alimenta sozinha.</em></h2><p>O conteúdo atrai. O Bling registra a venda e guarda o cliente. A automação traz de volta. A avaliação atrai mais gente. E o ciclo recomeça, maior.</p></div>
+    <div class="cyc rev">
+      <svg viewBox="0 0 400 400">
+        <g class="cyc-r"><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(224,122,95,.3)" stroke-width="2" stroke-dasharray="3 9"/><circle cx="200" cy="50" r="7" fill="#e07a5f"/><circle cx="350" cy="200" r="5" fill="#4fd1c5"/><circle cx="200" cy="350" r="5" fill="#f2cc8f"/><circle cx="50" cy="200" r="5" fill="#b8a4f0"/></g>
+        <circle cx="200" cy="200" r="74" fill="#171411" stroke="rgba(255,255,255,.08)"/>
+        <text x="200" y="196" text-anchor="middle" fill="#faf7f2" font-family="Georgia" font-size="17">Seu ateliê</text><text x="200" y="217" text-anchor="middle" fill="#9b948a" font-family="sans-serif" font-size="11">vendendo 24 horas</text>
+        <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#bdb6ab"><text id="y0" x="200" y="34">Conteúdo</text><text id="y1" x="350" y="140">Descoberta</text><text id="y2" x="335" y="300">Compra no Bling</text><text id="y3" x="70" y="300">Automação</text><text id="y4" x="56" y="140">Avaliação</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow sea">Quem já passou pelo método</span><h2>Resultados reais<br>de clientes da Organum.</h2></div>
+    <div class="case rev"><div class="case-h"><b>HunterHunter · Headhunting</b><span class="badge-g">Citada pelo ChatGPT</span></div><div class="cm4"><div><b>31,9x</b><span>retorno sobre anúncios</span></div><div><b>62,5%</b><span>taxa de fechamento</span></div><div><b>90 dias</b><span>até citação na IA</span></div><div><b>1º mês</b><span>orgânico superou o pago</span></div></div></div>
+    <div class="case rev"><div class="case-h"><b>Global Electronics · E-commerce</b><span class="badge-g">+74,3% orgânico</span></div><div class="cm4"><div><b>+74,3%</b><span>tráfego orgânico</span></div><div><b>+90,6%</b><span>interações no site</span></div><div><b>2.159%</b><span>crescimento de um produto</span></div><div><b>44</b><span>visitas vindas do ChatGPT</span></div></div></div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO CAP 2 + LINHA DE PAGAMENTOS -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow sea">Para quando você decidir · Capítulo 2</span><h2>O marketing segue<br>a mesma lógica.</h2><p>Só começa depois que o Bling estiver entregue e funcionando. Mesmas condições: metade no início, metade na entrega, ou parcelado no cartão.</p></div>
+    <div class="mk-inv rev">
+      <p class="inv-k">Estrutura de marketing</p>
+      <h3 class="inv-h" style="margin-bottom:6px">Site, entidade digital, Google, Pinterest, anúncios e automações</h3>
+      <p style="font-size:14px;color:var(--n400)">R$ 1.250 no início e R$ 1.250 na entrega. Gestão contínua de marketing opcional após a entrega: R$ 1.500/mês.</p>
+      <div class="paytl">
+        <div class="ptl e"><span class="dot">1</span><div><b>Assinatura · ERP</b><small>início da fundação</small></div><span class="v">R$ 1.250</span></div>
+        <div class="ptl e"><span class="dot">2</span><div><b>Entrega do ERP</b><small>ateliê rodando no Bling</small></div><span class="v">R$ 1.250</span></div>
+        <div class="ptl m"><span class="dot">3</span><div><b>Início do marketing</b><small>quando você decidir · gestão do ERP opcional a partir daqui</small></div><span class="v">R$ 1.250</span></div>
+        <div class="ptl m"><span class="dot">4</span><div><b>Entrega do marketing</b><small>máquina completa · gestões opcionais</small></div><span class="v">R$ 1.250</span></div>
+      </div>
+      <div class="cap">Nenhuma etapa passa de <strong>R$ 1.250</strong> de implantação. Você avança no seu ritmo.</div>
+    </div>
+    <p class="outside rev"><strong>Também pago direto por você no Capítulo 2:</strong> verba de anúncios no Google e na Meta, sem intermediário.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rev"><span class="eyebrow">Perguntas comuns</span><h2>Antes de começar.</h2></div>
+    <div class="rev">
+      <div class="fq open"><div class="fq-q">Preciso entender de tecnologia?<i>+</i></div><div class="fq-a"><p>Não. A parte técnica é toda nossa. A equipe aprende só o que usa no dia a dia, como registrar uma venda no caixa, de forma prática e no próprio ateliê.</p></div></div>
+      <div class="fq"><div class="fq-q">E se as funcionárias tiverem dificuldade?<i>+</i></div><div class="fq-a"><p>O PDV do Bling é um caixa padrão de mercado, feito para quem nunca usou sistema. O treinamento é presencial, ficam vídeos curtos gravados e, durante a implantação, temos um canal direto no WhatsApp.</p></div></div>
+      <div class="fq"><div class="fq-q">Estou fechando os dois capítulos agora?<i>+</i></div><div class="fq-a"><p>Não. Agora você fecha apenas o Capítulo 1, a implantação do ERP. O marketing só começa quando você decidir, e só depois que o Bling estiver entregue e funcionando.</p></div></div>
+      <div class="fq"><div class="fq-q">A gestão mensal é obrigatória?<i>+</i></div><div class="fq-a"><p>Não. Tudo o que entregamos é seu e continua funcionando. A gestão serve para quem prefere que a gente siga cuidando, cadastrando novas coleções e melhorando os resultados.</p></div></div>
+      <div class="fq"><div class="fq-q">As contas e os dados ficam comigo?<i>+</i></div><div class="fq-a"><p>Sim. Bling, marketplaces, site, domínio, perfis e lista de clientes ficam em nome da sua empresa. Você nunca depende de nós para acessar o que é seu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <h2 class="rev">Vamos colocar a primeira<br><em class="d">peça no lugar?</em></h2>
+  <p class="rev">Ao aceitar, você confirma o início do Capítulo 1. Pedro entra em contato para agendar a reunião de início e enviar o contrato.</p>
+  <button class="cta-btn rev" data-accept>Aceitar a proposta do ERP →</button>
+</section>
+<footer><b>Nexxo Digital × Organum</b>Pedro Aureliano · pedro.aureliano95@gmail.com · organum.com.br</footer>
+
+<!-- OVERLAY -->
+<div class="ov" id="ov"><canvas id="cf"></canvas>
+  <div class="ov-in">
+    <div class="ring"><svg viewBox="0 0 36 36"><polyline points="4,18 14,28 32,8"/></svg></div>
+    <h2>Que alegria, Mica.</h2>
+    <p>Preencha os dados para formalizarmos o Capítulo 1: implantação do ERP Bling.</p>
+    <div class="fw" id="fw">
+      <div class="fg"><label>Nome completo</label><input id="f_nome" value="Mica Matos" autocomplete="name"></div>
+      <div class="fg"><label>E-mail</label><input id="f_email" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+      <div class="fg"><label>WhatsApp</label><input id="f_tel" type="tel" autocomplete="tel" placeholder="(81) 99999-9999"></div>
+      <div class="fg"><label>Nome do ateliê</label><input id="f_at" autocomplete="organization"></div>
+      <div class="fg"><label>CNPJ</label><input id="f_cnpj" placeholder="00.000.000/0000-00"></div>
+      <div class="fg"><label>Forma de pagamento</label>
+        <label class="radio"><input type="radio" name="pg" value="50% na assinatura + 50% na entrega" checked>50% na assinatura + 50% na entrega</label>
+        <label class="radio"><input type="radio" name="pg" value="2x sem juros no cartão">2x sem juros no cartão</label>
+        <label class="radio"><input type="radio" name="pg" value="Até 10x no cartão (com juros)">Até 10x no cartão (com juros)</label>
+      </div>
+      <label class="radio" style="margin-top:4px"><input type="checkbox" id="o_ges">Tenho interesse na gestão contínua do ERP após a entrega (R$ 500/mês)</label>
+      <div class="fg" style="margin-top:12px"><label>Observações (opcional)</label><textarea id="f_obs" rows="3"></textarea></div>
+      <label class="acc"><input type="checkbox" id="f_ok"><span><strong>Li e aceito a proposta do Capítulo 1.</strong> Entendo que estou contratando a implantação do ERP Bling (R$ 2.500) e que o Capítulo 2 será contratado separadamente, se eu quiser. Registrado em: <span id="ts"></span></span></label>
+      <button class="sub" id="sub">Confirmar aceite</button>
+    </div>
+    <div class="okb" id="okb"><h3>Confirmado.</h3><p>Pedro vai falar com você em até 24 horas para agendar a reunião de início. A fundação digital do ateliê começa agora.</p></div>
+    <button class="back" id="back">← Voltar à proposta</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var D=document,W=window;D.documentElement.classList.add('js');
+function $(s,c){return (c||D).querySelector(s)}function $$(s,c){return Array.prototype.slice.call((c||D).querySelectorAll(s))}
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+
+/* SPLIT HEADLINE */
+$$('[data-split]').forEach(function(el){
+  var words=el.textContent.trim().split(' ');
+  el.innerHTML=words.map(function(w,i){
+    return '<span class="w" style="animation-delay:'+(.25+i*.08)+'s'+(i>=5?';font-style:italic;color:var(--t400)':'')+'">'+w+(i<words.length-1?' ':'')+'</span>'+(i===4?'<br>':'');
+  }).join('');
+});
+
+/* REVEAL ROBUSTO */
+if('IntersectionObserver' in W){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.01,rootMargin:'0px 0px -40px 0px'});
+  $$('.rev').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight){el.classList.add('vis');return}el.classList.add('anim');io.observe(el)});
+  setTimeout(function(){$$('.rev.anim').forEach(function(el){if(el.getBoundingClientRect().top<innerHeight*1.2)el.classList.add('vis')})},2500);
+  /* stages */
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');so.unobserve(e.target)}})},{threshold:.3});
+  $$('[data-stage]').forEach(function(s){so.observe(s)});
+}else{$$('[data-stage]').forEach(function(s){s.classList.add('on')})}
+
+/* SCROLL ENGINE */
+var prog=$('#prog'),nav=$('#nav'),orbs=$$('.orb'),chaos=$('#chaos'),cards=$$('.cc'),ct1=$('.ct1'),ct2=$('.ct2'),cbar=$('#chaosBar'),
+  hz=$('#hz'),track=$('#hzTrack'),clockT=$('#clockT'),clockBar=$('#clockBar'),hzCards=$$('.hz-card'),
+  tl=$('#tl30'),tlLine=$('#tlLine'),kg=$('#kg'),kgL=$$('.kg-l'),kgN=$$('.kg-n'),kgTxt=$('#kgTxt');
+var sm=innerWidth<760?.45:1,scat=[[-70,-90,-16],[80,-50,13],[-90,30,11],[70,70,-12],[-50,110,18],[90,130,-20]].map(function(a){return [a[0]*sm,a[1],a[2]]});
+var ticking=false;
+function onScroll(){
+  var y=scrollY,vh=innerHeight,h=D.documentElement.scrollHeight-vh;
+  prog.style.width=(h>0?y/h*100:0)+'%';nav.classList.toggle('scrolled',y>40);
+  if(y<vh*1.2)orbs.forEach(function(o){o.style.transform='translate3d(0,'+(y*parseFloat(o.dataset.speed))+'px,0)'});
+  /* chaos */
+  var r=chaos.getBoundingClientRect(),p=clamp(-r.top/(chaos.offsetHeight-vh)),e=ease(clamp((p-.08)/.62));
+  cards.forEach(function(c,i){var s=scat[i];c.style.transform='translate3d('+(s[0]*(1-e))+'px,'+(s[1]*(1-e))+'px,0) rotate('+(s[2]*(1-e))+'deg)';c.classList.toggle('ok',e>.62)});
+  ct1.style.opacity=e>.55?0:1;ct2.style.opacity=e>.55?1:0;cbar.style.width=(e*100)+'%';
+  /* horizontal */
+  var hr=hz.getBoundingClientRect(),hp=clamp(-hr.top/(hz.offsetHeight-vh));
+  var max=track.scrollWidth-innerWidth;track.style.transform='translate3d('+(-hp*max)+'px,0,0)';
+  clockBar.style.width=(hp*100)+'%';
+  var idx=Math.min(hzCards.length-1,Math.floor(hp*hzCards.length*.999));clockT.textContent=hzCards[idx].dataset.h;
+  /* timeline */
+  var tr=tl.getBoundingClientRect(),tp=clamp((vh*.7-tr.top)/tr.height);tlLine.style.transform='scaleY('+tp+')';
+  /* knowledge graph */
+  var kr=kg.getBoundingClientRect(),kp=clamp((vh*.9-kr.top)/(kr.height+vh*.35));
+  kgL.forEach(function(l,i){var lp=clamp(kp*kgL.length*1.25-i*.9);l.style.strokeDashoffset=1-lp});
+  kgN.forEach(function(n,i){var on=kp*kgN.length*1.25>i+.6;n.style.opacity=on?1:.15;n.style.transform=on?'scale(1)':'scale(.6)'});
+  if(kp>.95)kgTxt.innerHTML='<strong style="color:var(--s400)">Rede completa:</strong> o ateliê passa a ser reconhecido como entidade.';
+  ticking=false;
+}
+W.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+W.addEventListener('resize',onScroll);onScroll();
+
+/* SIMULADOR */
+var stock=5,nm={loja:'no balcão',shopee:'na Shopee',ml:'no Mercado Livre'},slog=$('#slog');
+function rs(){$$('.ch').forEach(function(c){var s=$('.ch-s',c),t=$('.ch-st',c);s.textContent=stock;s.classList.toggle('zero',stock===0);t.textContent=stock===0?(c.dataset.ch==='loja'?'ESGOTADO':'INDISPONÍVEL'):'À VENDA';t.classList.toggle('off',stock===0);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},600)})}
+$$('[data-sell]').forEach(function(b){b.addEventListener('click',function(){if(stock<=0)return;stock--;rs();
+  slog.innerHTML=stock>0?'<strong>Venda registrada '+nm[b.dataset.sell]+'.</strong> O Bling atualizou os 4 canais em segundos: restam '+stock+' em todos.':'<strong>Última peça vendida '+nm[b.dataset.sell]+'.</strong> Ficou indisponível na internet automaticamente. Ninguém da equipe precisou fazer nada.';
+  if(!stock)$$('[data-sell]').forEach(function(x){x.disabled=true})})});
+$('#sreset').addEventListener('click',function(){stock=5;rs();slog.textContent='Toque em um botão para registrar uma venda.';$$('[data-sell]').forEach(function(x){x.disabled=false})});
+
+/* PDV STORY */
+var bars='';for(var i=0;i<26;i++){bars+='<i style="width:'+(i%3?2:4)+'px"></i>'}
+var pdvS=[
+ '<div class="pdv-step"><p class="pd-muted">Bom dia! Caixa fechado</p><p class="pd-big">R$ 0,00</p><div class="field" style="border-color:#e9e2d7">Troco inicial: R$ 150,00</div><div class="pd-btn">Abrir caixa</div><p class="pd-muted" style="text-align:center">Operadora: Ana</p></div>',
+ '<div class="pdv-step"><div class="scan"><div class="bars">'+bars+'</div><div class="beam"></div></div><div class="cart-it"><span>👜 Bolsa de palha · M</span><b>R$ 189,00</b></div><p class="pd-muted">ou digite: <b style="color:#2a2622">bolsa</b> e escolha na lista</p><div class="pd-btn alt" style="display:flex;justify-content:space-between"><span>Total</span><span>R$ 189,00</span></div></div>',
+ '<div class="pdv-step"><p class="pd-muted">Total a receber</p><p class="pd-big">R$ 189,00</p><div class="pays"><div class="pay sel"><span>⚡</span>Pix</div><div class="pay"><span>💳</span>Cartão</div><div class="pay"><span>💵</span>Dinheiro</div></div><div class="pd-btn">Confirmar pagamento</div></div>',
+ '<div class="pdv-step"><p class="pd-muted">Cliente (opcional)</p><div class="field">Ana Souza</div><div class="field"><span class="typing" id="pdvType"></span></div><span class="coupon">🎁 Cupom VOLTEI10 para a próxima compra</span><div class="pd-btn">Salvar e finalizar</div></div>',
+ '<div class="pdv-step" style="text-align:center"><div class="done-ring"><svg viewBox="0 0 36 36"><polyline points="4,18 14,28 32,8"/></svg></div><b style="font-size:16px">Venda concluída</b><p class="pd-muted">🧾 Nota fiscal emitida · cliente salvo</p><div class="sync"><div style="animation-delay:.3s">Loja<b>4</b></div><div style="animation-delay:.5s">Shopee<b>4</b></div><div style="animation-delay:.7s">Mercado Livre<b>4</b></div><div style="animation-delay:.9s">Loja virtual<b>4</b></div></div></div>'
+];
+var pdvBody=$('#pdvBody'),dots=$$('#pdvDots i'),cur=-1,typeT;
+function setPdv(n){if(n===cur)return;cur=n;pdvBody.innerHTML=pdvS[n];dots.forEach(function(d,i){d.classList.toggle('on',i===n)});
+  clearInterval(typeT);if(n===3){var s='(81) 9 8765-4321',k=0,el=$('#pdvType');typeT=setInterval(function(){k++;el.textContent=s.slice(0,k);if(k>=s.length)clearInterval(typeT)},70)}}
+setPdv(0);
+if('IntersectionObserver' in W){
+  var sto=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.st').forEach(function(s){s.classList.remove('on')});e.target.classList.add('on');setPdv(+e.target.dataset.s)}})},{rootMargin:'-62% 0px -18% 0px'});
+  $$('.st').forEach(function(s){sto.observe(s)});
+}
+
+/* SEO TYPING + RANK */
+var seoBox=$('#seoBox'),seoDone=false;
+function seoRun(){if(seoDone)return;seoDone=true;var t=$('#seoT'),lbl=$('#seoLbl'),txt='Bolsa palha',target='Bolsa de Palha Artesanal Feita à Mão, Alça de Couro, Ateliê Porto de Galinhas';
+  var k=txt.length;var del=setInterval(function(){k--;t.textContent=txt.slice(0,k);if(k<=0){clearInterval(del);lbl.textContent='Cadastro com SEO';lbl.style.color='var(--s400)';var j=0;var ty=setInterval(function(){j++;t.textContent=target.slice(0,j);if(j>=target.length){clearInterval(ty);
+    ['bolsa de palha','artesanal','feita à mão','moda praia','presente'].forEach(function(g,i){setTimeout(function(){$('#seoTags').insertAdjacentHTML('beforeend','<span>'+g+'</span>')},i*180)});
+    var me=$('.res-it.me');$('b',me).textContent='Bolsa de Palha Artesanal Feita à Mão';setTimeout(rank,700)}},35)}},80)}
+function rank(){var order=[3,0,1,2];$$('.res-it').forEach(function(r){var p=+r.dataset.p,np=order.indexOf(p);r.style.top=(np*66)+'px';$('.pos',r).textContent=(np+1)+'º'})}
+$$('.res-it').forEach(function(r){r.style.top=(+r.dataset.p*66)+'px'});
+if('IntersectionObserver' in W){var seo=new IntersectionObserver(function(es){if(es[0].isIntersecting){seoRun();seo.disconnect()}},{threshold:.45});seo.observe(seoBox)}else seoRun();
+
+/* DASH BARS */
+var dash=$('#dash');function dashRun(){$$('.dbar-t i').forEach(function(b){b.style.width=b.dataset.w*1.9+'%'})}
+if('IntersectionObserver' in W){var dob=new IntersectionObserver(function(es){if(es[0].isIntersecting){dashRun();dob.disconnect()}},{threshold:.35});dob.observe(dash)}else dashRun();
+
+/* CHECKLIST */
+var cks=$$('.ck');function ckU(){var d=$$('.ck.done').length;$('#ckFill').style.width=(d/cks.length*100)+'%';$('#ckc').textContent=d+' de '+cks.length+' itens prontos'+(d===cks.length?'. Tudo pronto para começar!':'')}
+cks.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('done');ckU()})});ckU();
+
+/* PAGAMENTO */
+var plans={
+ a:{lbl:'Na assinatura do contrato',val:'R$ 1.250',cond:'e mais R$ 1.250 na entrega',rows:[['Hoje','assinatura do contrato','R$ 1.250'],['Dia 30','entrega do ERP funcionando','R$ 1.250']]},
+ b:{lbl:'Parcelado no cartão',val:'2x R$ 1.250',cond:'sem juros',rows:[['1ª parcela','na assinatura','R$ 1.250'],['2ª parcela','no mês seguinte','R$ 1.250']]},
+ c:{lbl:'Parcelado no cartão',val:'até 10x',cond:'com juros da operadora',rows:[['Total da implantação','R$ 2.500 + juros do parcelamento','10x'],['Parcelas','valor final calculado pela operadora no pagamento','']]}
+};
+function plan(k){var p=plans[k];$('#startLbl').textContent=p.lbl;$('#startVal').textContent=p.val;$('#startCond').textContent=p.cond;
+  $('#pplan').innerHTML=p.rows.map(function(r,i){return '<div class="pp" style="animation-delay:'+(i*.1)+'s"><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><span class="v">'+r[2]+'</span></div>'}).join('');
+  var radios=$$('input[name=pg]');if(radios[{a:0,b:1,c:2}[k]])radios[{a:0,b:1,c:2}[k]].checked=true}
+plan('a');$$('.ptab').forEach(function(t){t.addEventListener('click',function(){$$('.ptab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');plan(t.dataset.p)})});
+
+/* IA TYPING */
+var iaA=$('#iaA'),iaDone=false,iaTxt='Em Porto de Galinhas, vale conhecer ateliês de produção autoral. Entre eles, o ateliê de Mica Matos se destaca pelas peças feitas à mão, com loja na vila e envio para todo o Brasil pela loja virtual...',hl='ateliê de Mica Matos';
+function ia(){if(iaDone)return;iaDone=true;var a=iaTxt.indexOf(hl),b=a+hl.length,i=0;(function s(){i+=2;var h=i<=a?iaTxt.slice(0,i):i<=b?iaTxt.slice(0,a)+'<span class="hl">'+iaTxt.slice(a,i)+'</span>':iaTxt.slice(0,a)+'<span class="hl">'+hl+'</span>'+iaTxt.slice(b,i);iaA.innerHTML=h+(i<iaTxt.length?'<span class="caret"></span>':'');if(i<iaTxt.length)setTimeout(s,26)})()}
+if('IntersectionObserver' in W){var iao=new IntersectionObserver(function(es){if(es[0].isIntersecting){ia();iao.disconnect()}},{threshold:.4});iao.observe(iaA)}else ia();
+
+/* AUTOMATION LAB */
+var K={g:['⚡','Gatilho','#f08a6c'],e:['⏳','Espera','#f2cc8f'],m:['💬','Mensagem','#4fd1c5'],c:['🔀','Condição','#b8a4f0'],r:['✅','Resultado','#4caf64']};
+var A={
+ loja:{who:'<b>Quem é:</b> a pessoa de férias que entrou no ateliê, se encantou e levou uma peça. Sem automação, quando ela vai embora o contato se perde.',
+  res:'<b>Resultado:</b> o turista vai embora de Porto de Galinhas, mas continua comprando do ateliê de onde estiver, e ainda deixa avaliação no Google.',
+  n:[['g','Venda no PDV com WhatsApp','A vendedora salvou o contato no caixa (Capítulo 1).',['sys','Nova cliente: Ana · comprou Bolsa de palha']],
+     ['e','2 horas depois','Tempo para ela chegar à pousada.',null],
+     ['m','Agradecimento + cuidados','Mensagem carinhosa com dicas para conservar a peça.',['out','Oi, Ana! Obrigada por levar um pedacinho do ateliê com você 🧡 Para sua bolsa durar muito: guarde em local arejado e longe do sol forte.']],
+     ['e','5 dias depois','Ela já usou a peça algumas vezes.',null],
+     ['m','Pedido de avaliação','Um link direto para avaliar no Google Maps.',['out','Ana, como está a bolsa? Se puder, deixa sua avaliação aqui, ajuda muito o ateliê ⭐ g.page/seuatelie']],
+     ['c','Ela avaliou?','Sim: recebe agradecimento e cupom. Não: lembrete leve em 3 dias.',['in','Amei! Já avaliei ⭐⭐⭐⭐⭐']],
+     ['m','Presente pela avaliação','Cupom para usar na loja virtual.',['out','Muito obrigada! 🎁 Seu cupom VOLTEI10 vale 10% na loja virtual, com entrega em qualquer lugar do Brasil.']],
+     ['r','30 dias depois: coleção nova','Ela compra de novo, agora pela internet.',['sys','Ana fez um novo pedido na loja virtual']]]},
+ cart:{who:'<b>Quem é:</b> a pessoa que viu a peça no site, colocou no carrinho e saiu antes de pagar. Isso acontece com a maioria das visitas em qualquer loja virtual.',
+  res:'<b>Resultado:</b> vendas que seriam perdidas voltam sozinhas, e o aviso de "últimas unidades" é verdadeiro, porque vem do estoque real do Bling.',
+  n:[['g','Carrinho abandonado','Colocou a peça no carrinho e fechou o site.',['sys','Carrinho abandonado: Vestido bordado · R$ 249']],
+     ['e','1 hora depois','O momento em que a lembrança ainda está fresca.',null],
+     ['m','Lembrete gentil','E-mail e WhatsApp com a foto da peça.',['mail','<small>E-mail · Seu ateliê</small>Esqueceu algo? Seu vestido bordado ainda está separado para você 👗']],
+     ['c','Comprou?','Sim: vai para confirmação. Não: segue o próximo passo.',null],
+     ['e','24 horas depois','Último empurrão.',null],
+     ['m','Escassez verdadeira','O Bling informa quantas peças restam de verdade.',['out','Restam só 2 unidades desse vestido. Peças feitas à mão não se repetem iguais 🧵']],
+     ['r','Compra concluída','Confirmação, previsão de entrega e rastreio enviados sozinhos.',['in','Comprei! Não podia perder 😍']]]},
+ mkt:{who:'<b>Quem é:</b> quem compra na Shopee ou no Mercado Livre. O marketplace traz volume, mas cobra comissão e não deixa o ateliê falar direto com o cliente.',
+  res:'<b>Resultado:</b> o marketplace vira porta de entrada e o cliente passa a comprar direto do ateliê, sem comissão e com margem maior.',
+  n:[['g','Abriu a encomenda','Dentro da embalagem, um cartão bonito com QR Code.',['sys','QR Code escaneado · pedido Shopee #4821']],
+     ['m','Boas-vindas com presente','A página pede o WhatsApp e libera um cupom de compra direta.',['out','Que bom ter você aqui! 🎁 Seu cupom DIRETO15 vale 15% na primeira compra direto no nosso site.']],
+     ['e','3 dias depois','Tempo de usar e gostar da peça.',null],
+     ['m','A história do ateliê','Um vídeo curto mostrando quem faz as peças.',['out','Sabia que cada peça é feita à mão, aqui em Porto de Galinhas? Olha como nasce a sua 🎥']],
+     ['c','Usou o cupom?','Sim: vira cliente direto. Não: lembrete antes do cupom vencer.',['in','Acabei de usar o cupom! 💛']],
+     ['r','Cliente direto do ateliê','As próximas compras acontecem no site, sem comissão.',['sys','Novo pedido direto no site · sem taxa de marketplace']]]},
+ insta:{who:'<b>Quem é:</b> a pessoa que segue, curte e comenta nos posts do ateliê, mas ainda não comprou.',
+  res:'<b>Resultado:</b> curtidas viram conversas, e conversas viram vendas, sem a equipe precisar responder uma por uma.',
+  n:[['g','Comentou "quero" num post','Ou mandou uma mensagem perguntando o preço.',['sys','Novo comentário: "quero!" · post da bolsa azul']],
+     ['m','Resposta na hora','Mensagem automática com preço, foto e link da peça.',['out','Oi! A bolsa azul custa R$ 189 e está disponível 💙 Aqui o link para garantir a sua.']],
+     ['m','Convite para a lista VIP','Pede o WhatsApp para avisar de lançamentos.',['in','Pode me avisar das próximas!']],
+     ['e','2 dias depois','Se ainda não comprou.',null],
+     ['m','Prova de quem já comprou','Depoimentos e fotos de clientes usando as peças.',['out','Olha a Júlia usando a bolsa em Muro Alto 😍 Separei um cupom de primeira compra para você: OLA10']],
+     ['r','Primeira compra','Seguidora vira cliente e entra nas próximas receitas.',['sys','Primeira compra · seguidora do Instagram']]]}
+};
+var flowl=$('#flowl'),chat=$('#chat'),awho=$('#awho'),ares=$('#ares'),aKey='loja',aTok=0,labOn=false;
+function runA(k){aKey=k;var tok=++aTok,a=A[k];awho.innerHTML=a.who;ares.innerHTML=a.res;chat.innerHTML='';
+  flowl.innerHTML=a.n.map(function(n){var t=K[n[0]];return '<div class="node" style="color:'+t[2]+'"><span class="ni">'+t[0]+'</span><div><span class="nk">'+t[1]+'</span><b>'+n[1]+'</b><p>'+n[2]+'</p></div></div>'}).join('');
+  var nodes=$$('.node',flowl),i=0,sc=$('#schips'),cu=$('#cur');
+  sc.innerHTML=a.n.map(function(n){var t=K[n[0]];return '<span style="color:'+t[2]+'">'+t[0]+'</span>'}).join('');var chips=$$('span',sc);
+  (function step(){if(tok!==aTok)return;
+    nodes.forEach(function(x,j){x.classList.toggle('on',j===i);x.classList.toggle('past',j<i)});
+    chips.forEach(function(x,j){x.classList.toggle('on',j===i);x.classList.toggle('past',j<i)});
+    var nn=a.n[i],tt=K[nn[0]];cu.style.color=tt[2];cu.outerHTML;cu.innerHTML='<span class="nk">'+tt[0]+' '+tt[1]+' · passo '+(i+1)+' de '+a.n.length+'</span><b>'+nn[1]+'</b><p>'+nn[2]+'</p>';cu.style.animation='none';void cu.offsetWidth;cu.style.animation='';
+    var m=a.n[i][3];if(m){chat.insertAdjacentHTML('beforeend','<div class="bub '+m[0]+'">'+m[1]+'</div>');while(chat.children.length>6)chat.removeChild(chat.firstChild)}
+    i++;if(i<nodes.length)setTimeout(step,a.n[i-1][0]==='e'?1300:2000);
+    else setTimeout(function(){if(tok===aTok)nodes.forEach(function(x){x.classList.remove('on');x.classList.add('past')})},2000)})();
+}
+$$('.atab').forEach(function(t){t.addEventListener('click',function(){$$('.atab').forEach(function(x){x.classList.remove('on')});t.classList.add('on');runA(t.dataset.a)})});
+$('#replay').addEventListener('click',function(){runA(aKey)});
+awho.innerHTML=A.loja.who;ares.innerHTML=A.loja.res;
+if('IntersectionObserver' in W){var lo=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!labOn){labOn=true;runA('loja');lo.disconnect()}},{threshold:.25});lo.observe($('#lab'))}else runA('loja');
+
+/* CICLO */
+var ci=0;setInterval(function(){for(var j=0;j<5;j++){var t=$('#y'+j);t.setAttribute('fill',j===ci?'#f08a6c':'#bdb6ab');t.setAttribute('font-weight',j===ci?'700':'400')}ci=(ci+1)%5},1500);
+
+/* FAQ */
+$$('.fq-q').forEach(function(q){q.addEventListener('click',function(){var f=q.parentElement,w=f.classList.contains('open');$$('.fq').forEach(function(x){x.classList.remove('open')});if(!w)f.classList.add('open')})});
+
+/* ACEITE */
+var ov=$('#ov');
+$$('[data-accept]').forEach(function(b){b.addEventListener('click',function(){ov.classList.add('on');D.body.style.overflow='hidden';$('#ts').textContent=new Date().toLocaleString('pt-BR');conf()})});
+$('#back').addEventListener('click',function(){ov.classList.remove('on');D.body.style.overflow=''});
+$('#sub').addEventListener('click',function(){
+  var g=function(id){return $('#'+id).value.trim()};
+  if(!g('f_nome')||!g('f_email')||!g('f_tel')){alert('Preencha nome, e-mail e WhatsApp.');return}
+  if(!$('#f_ok').checked){alert('Marque a confirmação de aceite para continuar.');return}
+  var pg=($('input[name=pg]:checked')||{}).value||'';
+  var body='ACEITE · CAPÍTULO 1 · IMPLANTAÇÃO ERP BLING\nNexxo Digital + Organum\n\nData/hora: '+$('#ts').textContent+'\n\nNome: '+g('f_nome')+'\nE-mail: '+g('f_email')+'\nWhatsApp: '+g('f_tel')+'\nAteliê: '+(g('f_at')||'(não informado)')+'\nCNPJ: '+(g('f_cnpj')||'(não informado)')+'\n\nValor: R$ 2.500\nForma de pagamento: '+pg+'\nInteresse na gestão do ERP (R$ 500/mês): '+($('#o_ges').checked?'SIM':'não')+'\n\nObservações: '+(g('f_obs')||'(nenhuma)');
+  location.href='mailto:pedro.aureliano95@gmail.com?subject='+encodeURIComponent('[ACEITE] Mica Matos · Capítulo 1 · ERP Bling')+'&body='+encodeURIComponent(body);
+  setTimeout(function(){$('#fw').style.display='none';$('#okb').classList.add('on')},1400);
+});
+function conf(){var cv=$('#cf'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;var cols=['#e07a5f','#f2cc8f','#4fd1c5','#2a9d8f','#fff'],p=[],run=true;
+  for(var i=0;i<120;i++)p.push({x:Math.random()*cv.width,y:-10-Math.random()*220,w:5+Math.random()*7,h:3+Math.random()*4,r:Math.random()*6.3,rv:(Math.random()-.5)*.15,vy:2+Math.random()*3,vx:(Math.random()-.5)*1.4,c:cols[i%5],o:1});
+  (function t(){cx.clearRect(0,0,cv.width,cv.height);p.forEach(function(q){q.y+=q.vy;q.x+=q.vx;q.r+=q.rv;if(q.y>cv.height*.65)q.o=Math.max(0,q.o-.025);cx.save();cx.globalAlpha=q.o;cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=q.c;cx.fillRect(-q.w/2,-q.h/2,q.w,q.h);cx.restore()});if(run)requestAnimationFrame(t)})();
+  setTimeout(function(){run=false;cx.clearRect(0,0,cv.width,cv.height)},3800)}
+})();
+</script>
+</body>
+</html>
